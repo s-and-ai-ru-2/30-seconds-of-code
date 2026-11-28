@@ -10,17 +10,7 @@ dateModified: 2022-11-09
 
 ## Exact string match
 
-- Use the `^` and `---
-title: Common regular expressions
-language: javascript
-tags: [string,regexp,cheatsheet]
-cover: rocky-beach
-excerpt: A collection of regular expressions that can be used to solve common problems.
-listed: true
-dateModified: 2022-11-09
----
-
- anchors to match the start and end of the string, respectively.
+- Use the `^` and `$` anchors to match the start and end of the string, respectively.
 - Add the string you want to match in-between the two anchors.
 
 ```js
@@ -33,17 +23,7 @@ const results = inputs.map(input => regexp.test(input));
 console.log(JSON.stringify(results)); // [true,false,false,false]
 ```
 
-The literal input `'abc'` matches because `^` requires the match to begin at index `0`, the three literal characters consume the complete input, and `---
-title: Common regular expressions
-language: javascript
-tags: [string,regexp,cheatsheet]
-cover: rocky-beach
-excerpt: A collection of regular expressions that can be used to solve common problems.
-listed: true
-dateModified: 2022-11-09
----
-
- requires the match to end there. Therefore, `regexp.test('abc')` returns `true`.
+The literal input `'abc'` matches because `^` requires the match to begin at index `0`, the three literal characters consume the complete input, and `$` requires the match to end there. Therefore, `regexp.test('abc')` returns `true`.
 
 The fixture shows how the result array is derived. `map()` visits each input in order and stores the boolean returned by `test()`:
 - `'abc'` starts with `a`, continues with `b` and `c`, and ends immediately after `c`: `true`.
