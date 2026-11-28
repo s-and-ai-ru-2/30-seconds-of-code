@@ -31,4 +31,12 @@ class MyProxy {
 
 const myProxy = new MyProxy({ a: 1 });
 myProxy.b = 2; // LOGS: 'Called with b = 2'
+console.log(myProxy.a); // 1
+console.log(myProxy.b); // 2
 ```
+
+The constructor first copies the input's own enumerable string-keyed properties onto the instance. It then returns a proxy around that instance. Assigning a new property such as `b` invokes the `set` trap, which logs the assignment, stores the value on the target object, and returns `true` to report success. Reading `a` or `b` does not invoke this `set` trap.
+
+This is not the same as extending the built-in `Proxy` constructor. A class may return an object from its constructor, so `new MyProxy(...)` evaluates to the returned proxy. Attempting to use `class Child extends Proxy {}` is unsupported because `Proxy` is not a normal constructible base class. The example's contract is to wrap an instance and intercept property writes, not to create a subclass of `Proxy`.
+
+An empty input is also valid: `new MyProxy({})` starts with no copied own properties, and assigning `emptyProxy.x = 0` still invokes the `set` trap and stores the zero value.
