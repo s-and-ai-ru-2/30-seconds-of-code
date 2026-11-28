@@ -1,36 +1,44 @@
 {
   "task": "R52-T028",
-  "expected": {
-    "worked": [
-      "Called with b = 2",
-      "1",
-      "2",
-      "[1,2]"
-    ],
-    "boundary": [
-      "Called with x = 0",
-      "0"
-    ],
-    "unsupported": "TypeError"
-  },
-  "actual": {
-    "worked": [
-      "Called with b = 2",
-      "1",
-      "2",
-      "[1,2]"
-    ],
-    "boundary": [
-      "Called with x = 0",
-      "0"
-    ],
-    "unsupported": "TypeError"
-  },
+  "article": "content/snippets/js/s/cannot-extend-proxy-object.md",
+  "worked_input": "new MyProxy({ a: 1 }); myProxy.b = 2",
+  "worked_expected": [
+    "Called with b = 2",
+    "1",
+    "2",
+    "[1,2]"
+  ],
+  "worked_actual": [
+    "Called with b = 2",
+    "1",
+    "2",
+    "[1,2]"
+  ],
+  "boundary_input": "new MyProxy({}); emptyProxy.x = 0",
+  "boundary_expected": [
+    "Called with x = 0",
+    "0"
+  ],
+  "boundary_actual": [
+    "Called with x = 0",
+    "0"
+  ],
+  "unsupported_case": "class Child extends Proxy {}",
+  "unsupported_expected": "TypeError",
+  "unsupported_actual": "TypeError",
+  "mutant": "object[key] = value -> object[key] = undefined",
+  "mutant_actual": [
+    "Called with b = 2",
+    "1",
+    "undefined",
+    "[1,null]"
+  ],
+  "mutant_detected": true,
   "versions": {
     "node": "v22.16.0",
     "python": "Python 3.13.5",
     "npm": "10.9.2"
   },
-  "site_build": "not run; full checkout and installed dependencies unavailable",
-  "rendered_page": "not inspected; full checkout and build dependencies unavailable"
+  "site_build": "not run; full repository checkout and dependencies unavailable; git clone attempt failed because github.com DNS could not be resolved",
+  "rendered_page": "not inspected; generated page unavailable without full checkout/build dependencies"
 }
