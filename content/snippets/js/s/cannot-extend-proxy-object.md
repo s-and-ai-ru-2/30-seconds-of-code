@@ -9,7 +9,7 @@ listed: true
 dateModified: 2023-04-17
 ---
 
-While the [`Proxy`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy) object seems like it can be extended by any other class in JavaScript, that's not the case. This is due to proxy objects having very atypical semantics and being considered **exotic objects**. Simply put, this means they do not have a prototype and are not extensible.
+While the [`Proxy`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy) object seems like it can be extended by any other class in JavaScript, that's not the case. The built-in `Proxy` constructor has no `prototype` property, so it cannot be used as the base class in an `extends` clause. Proxy instances are **exotic objects**: their internal operations are forwarded to a target object, so their observable prototype and extensibility behavior depends on that target and the handler.
 
 @[Quick refresher](/js/s/proxy-introduction)
 
