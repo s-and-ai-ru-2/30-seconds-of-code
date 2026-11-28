@@ -19,14 +19,14 @@ def main() -> None:
     WORK.mkdir(parents=True, exist_ok=True)
     markdown = ARTICLE.read_text(encoding="utf-8")
     syntax = markdown.split("## Syntax", 1)[1].split("## Execution context", 1)[0]
-    fences = re.findall(r"```js\\n(.*?)\\n```", syntax, re.S)
+    fences = re.findall(r"```js\n(.*?)\n```", syntax, re.S)
     assert len(fences) >= 6, f"Expected six syntax examples, got {len(fences)}"
     declaration, compact, boundary = fences[0], fences[4], fences[5]
     assert "function square(a) {" in declaration and "square(5); // 25" in declaration
     assert "const square = a => a * a;" in compact and "square(5); // 25" in compact
     assert "square(0); // 0" in boundary
-    expected = "25\\n0"
-    original = run_node(declaration + "\\nconsole.log(square(5));\\nconsole.log(square(0));")
+    expected = "25\n0"
+    original = run_node(declaration + "\nconsole.log(square(5));\nconsole.log(square(0));")
     concise = run_node(compact + "\\nconsole.log(square(5));\\nconsole.log(square(0));")
     assert original == expected, original
     assert concise == expected, concise
@@ -49,7 +49,7 @@ def main() -> None:
         },
         "site_build": "not run in this environment; full dependency-installed checkout required",
     }
-    (WORK / "results.json").write_text(json.dumps(evidence, indent=2) + "\\n", encoding="utf-8")
+    (WORK / "results.json").write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
     (WORK / "inputs.md").write_text("# R52-T029 inputs\\n\\n- `square(5)` -> `25` (worked example).\\n- `square(0)` -> `0` (zero boundary).\\n- Mutant replaces multiplication with addition; `square(5)` gives `10`, so the check must fail.\\n", encoding="utf-8")
     print(json.dumps(evidence, indent=2))
 
