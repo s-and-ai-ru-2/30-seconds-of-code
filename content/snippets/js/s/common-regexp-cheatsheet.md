@@ -10,12 +10,54 @@ dateModified: 2022-11-09
 
 ## Exact string match
 
-- Use the `^` and `$` anchors to match the start and end of the string, respectively.
+- Use the `^` and `---
+title: Common regular expressions
+language: javascript
+tags: [string,regexp,cheatsheet]
+cover: rocky-beach
+excerpt: A collection of regular expressions that can be used to solve common problems.
+listed: true
+dateModified: 2022-11-09
+---
+
+ anchors to match the start and end of the string, respectively.
 - Add the string you want to match in-between the two anchors.
 
 ```js
 const regexp = /^abc$/;
 // Where 'abc' is the exact string you want to match
+console.log(regexp.test('abc')); // true
+
+const inputs = ['abc', 'ab', 'xabc', 'abcd'];
+const results = inputs.map(input => regexp.test(input));
+console.log(JSON.stringify(results)); // [true,false,false,false]
+```
+
+The literal input `'abc'` matches because `^` requires the match to begin at index `0`, the three literal characters consume the complete input, and `---
+title: Common regular expressions
+language: javascript
+tags: [string,regexp,cheatsheet]
+cover: rocky-beach
+excerpt: A collection of regular expressions that can be used to solve common problems.
+listed: true
+dateModified: 2022-11-09
+---
+
+ requires the match to end there. Therefore, `regexp.test('abc')` returns `true`.
+
+The fixture shows how the result array is derived. `map()` visits each input in order and stores the boolean returned by `test()`:
+- `'abc'` starts with `a`, continues with `b` and `c`, and ends immediately after `c`: `true`.
+- `'ab'` is missing the required `c`: `false`.
+- `'xabc'` contains `abc`, but not at index `0`, so the start anchor rejects it: `false`.
+- `'abcd'` has an extra character after `abc`, so the end anchor rejects it: `false`.
+
+The booleans remain in the same order as the input array, producing `[true, false, false, false]`. `map()` creates this result array without changing the original inputs.
+
+An empty string is a boundary case: it has no `a`, `b`, or `c` to match, so the expression returns `false`.
+
+```js
+const regexp = /^abc$/;
+console.log(regexp.test('')); // false
 ```
 
 ## Match empty string
