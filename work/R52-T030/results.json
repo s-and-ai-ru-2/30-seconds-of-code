@@ -1,0 +1,17 @@
+{
+  "article": "content/snippets/js/s/create-directory-if-not-exists.md",
+  "worked_input": "createDirIfNotExists('test')",
+  "worked_expected": {"firstCreated": true, "secondResult": "undefined"},
+  "worked_actual": {"firstCreated": true, "secondResult": "undefined"},
+  "boundary_input": "existing-file contains 'content'",
+  "boundary_expected": {"isFile": true, "content": "content"},
+  "boundary_actual": {"isFile": true, "content": "content"},
+  "mutant_operation": ".catch(() => mkdir(dir)) -> .catch(() => undefined)",
+  "mutant_expected": {"created": false},
+  "mutant_actual": {"created": false},
+  "node_version": "v22.16.0",
+  "python_version": "3.13.5",
+  "npm_version": "10.9.2",
+  "focused_check": "passed",
+  "site_build": "not run: full repository checkout and installed dependencies unavailable in execution environment"
+}
