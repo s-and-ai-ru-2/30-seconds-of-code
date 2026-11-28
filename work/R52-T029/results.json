@@ -1,0 +1,50 @@
+{
+  "task": "R52-T029",
+  "article": "content/snippets/js/s/arrow-functions.md",
+  "inputs": {
+    "worked": "square(5)",
+    "boundary": "square(0)"
+  },
+  "expected": {
+    "function_declaration": [
+      25,
+      0
+    ],
+    "concise_arrow": [
+      25
+    ],
+    "boundary": [
+      0
+    ]
+  },
+  "actual": {
+    "function_declaration": [
+      25,
+      0
+    ],
+    "concise_arrow": [
+      25
+    ],
+    "boundary": [
+      0
+    ],
+    "mutant": [
+      10
+    ]
+  },
+  "mutant": "a => a + a",
+  "mutant_detected": true,
+  "operation_analysis": {
+    "per_call": "one multiplication for JavaScript Number inputs",
+    "time": "O(1)",
+    "auxiliary_space": "O(1)",
+    "method": "operation/type reasoning, not a benchmark"
+  },
+  "versions": {
+    "node": "v22.16.0",
+    "python": "Python 3.13.5",
+    "npm": "10.9.2"
+  },
+  "site_build": "not run here; a full dependency-installed checkout is needed",
+  "rendered_page": "not inspected here; build dependencies and full checkout are unavailable"
+}
