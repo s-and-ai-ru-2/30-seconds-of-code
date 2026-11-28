@@ -58,10 +58,11 @@ square(5); // 25
 The boundary input `square(0)` returns `0`, showing that zero is a valid argument and that the concise body returns the multiplication result without a separate `return` statement:
 
 ```js
+const square = a => a * a;
 square(0); // 0
 ```
 
-Each invocation of `square` performs one multiplication, regardless of the numeric input's magnitude. Its running time is therefore constant, O(1), and its auxiliary space is O(1): it holds one parameter and one result rather than allocating storage that grows with the input. This is an operation/type explanation, not a benchmark; the syntax refactoring changes neither the operation count nor the complexity.
+For JavaScript `Number` inputs, each invocation of `square` performs one fixed-cost multiplication. Its running time is therefore constant, O(1), and its auxiliary space is O(1): it holds one parameter and one result rather than allocating storage that grows with the input. This note is specific to `Number` arithmetic; arbitrarily large `BigInt` operands have size-dependent multiplication costs. This is an operation/type explanation, not a benchmark; the syntax refactoring changes neither the operation count nor the complexity.
 
 ## Execution context
 
