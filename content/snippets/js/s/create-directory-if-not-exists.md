@@ -27,6 +27,15 @@ createDirIfNotExists('test');
 // Asynchronously creates the directory 'test', if it doesn't exist
 ```
 
+The `then()` callback resolves to `undefined` when the path already exists and is accessible. If `access()` rejects, `catch()` runs `mkdir()` instead. Await the returned promise to know when the operation has completed.
+
+`access()` checks whether a path is accessible, not whether it is a directory. For example, an existing accessible file is left unchanged. This boundary case demonstrates that the function checks for an accessible path rather than verifying its type.
+
+```js
+await createDirIfNotExists('existing-file');
+// Leaves the existing accessible file unchanged
+```
+
 ## Synchronous approach
 
 While the asynchronous approach is generally preferred, you might want to create a directory synchronously in some cases. You can use `fs.existsSync()` to check if the directory exists, and `fs.mkdirSync()` to create it.
