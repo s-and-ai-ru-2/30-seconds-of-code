@@ -1,0 +1,53 @@
+{
+  "task": "R52-T027",
+  "article": "content/snippets/js/s/common-regexp-cheatsheet.md",
+  "worked_input": "abc",
+  "worked_expected": true,
+  "worked_actual": true,
+  "fixture_inputs": [
+    "abc",
+    "ab",
+    "xabc",
+    "abcd"
+  ],
+  "fixture_expected": [
+    true,
+    false,
+    false,
+    false
+  ],
+  "fixture_actual": [
+    true,
+    false,
+    false,
+    false
+  ],
+  "boundary_input": "",
+  "boundary_expected": false,
+  "boundary_actual": false,
+  "mutant": "/^abc$/ -> /abc/",
+  "mutant_expected_to_be_detected": true,
+  "mutant_actual": [
+    true,
+    false,
+    true,
+    true
+  ],
+  "mutant_detected": true,
+  "derivation": {
+    "abc": "Starts at index 0, consumes a/b/c, ends at input end -> true",
+    "ab": "Missing c -> false",
+    "xabc": "Match would start after index 0; ^ rejects -> false",
+    "abcd": "Extra d after abc; $ rejects -> false",
+    "map": "Visits inputs in order and creates a new boolean array without mutating inputs",
+    "result": "[true, false, false, false]"
+  },
+  "versions": {
+    "node": "v22.16.0",
+    "python": "Python 3.13.5",
+    "npm": "10.9.2"
+  },
+  "focused_checker": "passed",
+  "site_build": "not run; full repository checkout and installed dependencies unavailable",
+  "rendered_page": "not inspected; generated output requires repository build"
+}
