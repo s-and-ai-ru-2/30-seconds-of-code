@@ -17,37 +17,51 @@ In order to understand arrow function syntax, we should start by refactoring a r
 function square(a) {
   return a * a;
 }
+
+square(5); // 25
 ```
 
-We can start by refactoring the function declaration to use a variable assignment:
+The function is called with the literal input `5`. Its expected result is `25`: the parameter `a` receives `5`, and the body evaluates the single multiplication `5 * 5`. The function-declaration form can be assigned to a variable as a function expression:
 
 ```js
-const square = function (a) {
+const squareExpression = function (a) {
   return a * a;
-}
+};
+squareExpression(5); // 25
 ```
 
-Then, we can refactor the regular `function` to an arrow function:
+Then, the regular `function` expression can be rewritten as an arrow function:
 
 ```js
-const square = (a) => {
+const squareBlock = (a) => {
   return a * a;
-}
+};
+squareBlock(5); // 25
 ```
 
-If there's only one argument, we can omit the parentheses around it:
+With one parameter, the parentheses can be omitted:
 
 ```js
-const square = a => {
+const squareSingleParameter = a => {
   return a * a;
-}
+};
+squareSingleParameter(5); // 25
 ```
 
-If the function is a single expression, you can omit the curly braces and `return` statement and use an implicit return:
+For a single expression, omit the braces and `return` and use an implicit return:
 
 ```js
 const square = a => a * a;
+square(5); // 25
 ```
+
+The boundary input `square(0)` returns `0`, showing that zero is a valid argument and that the concise body returns the multiplication result without a separate `return` statement:
+
+```js
+square(0); // 0
+```
+
+Each invocation of `square` performs one multiplication, regardless of the numeric input's magnitude. Its running time is therefore constant, O(1), and its auxiliary space is O(1): it holds one parameter and one result rather than allocating storage that grows with the input. This is an operation/type explanation, not a benchmark; the syntax refactoring changes neither the operation count nor the complexity.
 
 ## Execution context
 
