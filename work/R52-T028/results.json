@@ -1,0 +1,36 @@
+{
+  "task": "R52-T028",
+  "expected": {
+    "worked": [
+      "Called with b = 2",
+      "1",
+      "2",
+      "[1,2]"
+    ],
+    "boundary": [
+      "Called with x = 0",
+      "0"
+    ],
+    "unsupported": "TypeError"
+  },
+  "actual": {
+    "worked": [
+      "Called with b = 2",
+      "1",
+      "2",
+      "[1,2]"
+    ],
+    "boundary": [
+      "Called with x = 0",
+      "0"
+    ],
+    "unsupported": "TypeError"
+  },
+  "versions": {
+    "node": "v22.16.0",
+    "python": "Python 3.13.5",
+    "npm": "10.9.2"
+  },
+  "site_build": "not run; full checkout and installed dependencies unavailable",
+  "rendered_page": "not inspected; full checkout and build dependencies unavailable"
+}
