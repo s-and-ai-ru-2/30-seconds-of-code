@@ -22,6 +22,23 @@ obj.c = 3;
 // obj = { a: 1, b: 2, c: 3 }
 ```
 
+Each assignment mutates `obj` directly — no new object is created. The key is added (or updated) on the same reference, so intermediate states are immediately visible on the same variable:
+
+```js
+const obj = { a: 1 };
+console.log(JSON.stringify(obj)); // {"a":1}
+
+obj.b = 2;
+console.log(JSON.stringify(obj)); // {"a":1,"b":2}
+
+obj.c = 3;
+console.log(JSON.stringify(obj)); // {"a":1,"b":2,"c":3}
+
+// Boundary: assigning to an existing key overwrites it, not duplicate it.
+obj.a = 99;
+console.log(JSON.stringify(obj)); // {"a":99,"b":2,"c":3}
+```
+
 ## Square bracket notation
 
 Similar to dot notation, square bracket notation comes in handy when dealing with **dynamic keys**, but can also work with static keys. Apart from that, it's exactly the same as dot notation both in functionality and performance.
