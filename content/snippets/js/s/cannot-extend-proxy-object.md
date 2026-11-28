@@ -31,4 +31,20 @@ class MyProxy {
 
 const myProxy = new MyProxy({ a: 1 });
 myProxy.b = 2; // LOGS: 'Called with b = 2'
+
+// Boundary: reading an existing key bypasses the set trap — no log output.
+console.log(myProxy.a); // 1
 ```
+
+A common misconception is that you can subclass `Proxy` directly with `extends`, the same way you would any other built-in. This fails because `Proxy` is an exotic object with no prototype chain to inherit from:
+
+```js
+try {
+  class Bad extends Proxy {}
+} catch (e) {
+  console.log(e instanceof TypeError); // true
+  console.log(e.message);             // 'Class extends value does not have valid prototype property undefined'
+}
+```
+
+The workaround shown above — returning `new Proxy(this, handler)` from the constructor — sidesteps this limitation entirely. The `new MyProxy(...)` call returns the proxy, so callers get proxy semantics without subclassing `Proxy` itself.
