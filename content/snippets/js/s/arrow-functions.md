@@ -49,6 +49,15 @@ If the function is a single expression, you can omit the curly braces and `retur
 const square = a => a * a;
 ```
 
+When the function body is a single expression like `a * a`, the arrow function evaluates it and returns the result directly — no extra allocation occurs beyond the computation itself.
+
+```js
+const square = a => a * a;
+
+console.log(square(4)); // 16
+console.log(square(0)); // 0
+```
+
 ## Execution context
 
 The main difference between arrow functions and regular functions is execution context (i.e. the value of `this`). Technically speaking, most other differences often mentioned either stem from this one or are side effects of it.
