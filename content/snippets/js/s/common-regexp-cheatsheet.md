@@ -18,6 +18,16 @@ const regexp = /^abc$/;
 // Where 'abc' is the exact string you want to match
 ```
 
+The pattern works by applying three constraints in sequence: `^` requires the match to start at the very beginning of the string, `abc` matches those three characters literally, and `$` requires the match to end at the very end of the string. Any extra character before or after `abc` violates one of the anchors and the match fails.
+
+```js
+const regexp = /^abc$/;
+
+console.log(regexp.test('abc'));   // true  — exact match
+console.log(regexp.test('abcd'));  // false — 'd' follows 'c', so '$' fails
+console.log(regexp.test(''));      // false — empty string does not contain 'abc'
+```
+
 ## Match empty string
 
 - Use the `^` and `$` anchors to match the start and end of the string, respectively.
