@@ -27,7 +27,7 @@ def main() -> None:
     assert "console.log(myProxy.a); // 1" in code
     assert "console.log(myProxy.b); // 2" in code
     actual = run_node(code + "\nconsole.log(JSON.stringify([myProxy.a, myProxy.b]));")
-    expected = ["Called with b = 2", "[1,2]"]
+    expected = ["Called with b = 2", "1", "2", "[1,2]"]
     assert actual.splitlines() == expected, actual
     setup = code.split("const myProxy = new MyProxy({ a: 1 });", 1)[0]
     boundary = run_node(setup + "const emptyProxy = new MyProxy({});\nemptyProxy.x = 0;\nconsole.log(emptyProxy.x);")
