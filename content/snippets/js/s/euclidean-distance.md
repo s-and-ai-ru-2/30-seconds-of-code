@@ -31,8 +31,13 @@ JavaScript's `Math.hypot()` method can be used to calculate the Euclidean distan
 ```js
 const distance = (x0, y0, x1, y1) => Math.hypot(x1 - x0, y1 - y0);
 
-distance(1, 1, 2, 3); // ~2.2361
+const exampleDistance = distance(1, 1, 2, 3);
+console.log(exampleDistance); // 2.23606797749979
+
+console.log(distance(4, -2, 4, -2)); // 0
 ```
+
+For the first example, the horizontal change is `2 - 1 = 1` and the vertical change is `3 - 1 = 2`. `Math.hypot(1, 2)` returns `√(1² + 2²)`, or about `2.2361`. When both points are the same, each change is `0`, so the distance is `0`.
 
 In **3 dimensions**, the formula is the same, but with an additional dimension. For readability's sake, we should also use represent **each point as an array**.
 
