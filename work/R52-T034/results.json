@@ -1,0 +1,160 @@
+{
+  "task": "R52-T034",
+  "article": "content/snippets/js/s/nth-number-root.md",
+  "inputs": {
+    "fixture": [
+      32,
+      5
+    ],
+    "boundaries": [
+      [
+        0,
+        5
+      ],
+      [
+        9,
+        1
+      ],
+      [
+        1,
+        7
+      ]
+    ],
+    "invariant_variations": [
+      [
+        32,
+        5
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        9,
+        1
+      ],
+      [
+        1,
+        7
+      ],
+      [
+        81,
+        2
+      ],
+      [
+        27,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        1000,
+        3
+      ],
+      [
+        0.25,
+        2
+      ]
+    ]
+  },
+  "expected": {
+    "fifthRoot": 2,
+    "zeroRoot": 0,
+    "firstRoot": 9,
+    "unitRoot": 1
+  },
+  "actual": {
+    "fifthRoot": 2,
+    "zeroRoot": 0,
+    "firstRoot": 9,
+    "unitRoot": 1
+  },
+  "published_comments": {
+    "fifthRoot": "2",
+    "zeroRoot": "0",
+    "firstRoot": "9",
+    "unitRoot": "1"
+  },
+  "invariant_results": [
+    {
+      "x": 32,
+      "n": 5,
+      "r": 2,
+      "reconstructed": 32,
+      "error": 0,
+      "bound": 3.2e-11
+    },
+    {
+      "x": 0,
+      "n": 5,
+      "r": 0,
+      "reconstructed": 0,
+      "error": 0,
+      "bound": 1e-12
+    },
+    {
+      "x": 9,
+      "n": 1,
+      "r": 9,
+      "reconstructed": 9,
+      "error": 0,
+      "bound": 9e-12
+    },
+    {
+      "x": 1,
+      "n": 7,
+      "r": 1,
+      "reconstructed": 1,
+      "error": 0,
+      "bound": 1e-12
+    },
+    {
+      "x": 81,
+      "n": 2,
+      "r": 9,
+      "reconstructed": 81,
+      "error": 0,
+      "bound": 8.1e-11
+    },
+    {
+      "x": 27,
+      "n": 3,
+      "r": 3,
+      "reconstructed": 27,
+      "error": 0,
+      "bound": 2.7e-11
+    },
+    {
+      "x": 2,
+      "n": 2,
+      "r": 1.4142135623730951,
+      "reconstructed": 2.0000000000000004,
+      "error": 4.440892098500626e-16,
+      "bound": 2e-12
+    },
+    {
+      "x": 1000,
+      "n": 3,
+      "r": 9.999999999999998,
+      "reconstructed": 999.9999999999994,
+      "error": 5.684341886080801e-13,
+      "bound": 1e-09
+    },
+    {
+      "x": 0.25,
+      "n": 2,
+      "r": 0.5,
+      "reconstructed": 0.25,
+      "error": 0,
+      "bound": 1e-12
+    }
+  ],
+  "deliberate_wrong_result_exit_code": 1,
+  "tools": {
+    "node": "v26.13.1",
+    "npm": "11.20.0",
+    "python": "3.14.7"
+  }
+}
