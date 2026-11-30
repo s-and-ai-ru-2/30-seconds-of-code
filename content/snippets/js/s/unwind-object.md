@@ -19,6 +19,11 @@ const unwind = (key, obj) => {
   return obj[key].map(val => ({ ...rest, [key]: val }));
 };
 
-unwind('b', { a: true, b: [1, 2] });
-// [{ a: true, b: 1 }, { a: true, b: 2 }]
+const example = unwind('b', { a: true, b: [1, 2] });
+console.log(JSON.stringify(example)); // [{"a":true,"b":1},{"a":true,"b":2}]
+
+const emptyResult = unwind('b', { a: true, b: [] });
+console.log(JSON.stringify(emptyResult)); // []
 ```
+
+`map()` creates one output object for each value in `b`, while `...rest` copies the other properties into each result. If `b` is empty, `map()` has no values to transform and returns an empty array. The non-target property `a` should remain on every output object.
