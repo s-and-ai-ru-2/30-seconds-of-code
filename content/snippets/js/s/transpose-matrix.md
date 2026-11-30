@@ -16,8 +16,33 @@ In order to perform this operation in JavaScript, we can use `Array.prototype.ma
 ```js
 const transpose = arr => arr[0].map((col, i) => arr.map(row => row[i]));
 
-transpose([[1, 2, 3], [4, 5, 6], [7, 8, 9], [10, 11, 12]]);
-// [[1, 4, 7, 10], [2, 5, 8, 11], [3, 6, 9, 12]
+console.log(JSON.stringify(transpose([[1, 2, 3], [4, 5, 6], [7, 8, 9], [10, 11, 12]])));
+// [[1, 4, 7, 10], [2, 5, 8, 11], [3, 6, 9, 12]]
+
+// Boundary: 1x3 row vector transposed into a 3x1 column vector
+console.log(JSON.stringify(transpose([[1, 2, 3]])));
+// [[1], [2], [3]]
+
+// Failure case: empty matrix throws TypeError because arr[0] is undefined
+try {
+  transpose([]);
+} catch (e) {
+  console.log(e.name);
+}
 ```
+
+The output for these operations is:
+
+```text
+[[1,4,7,10],[2,5,8,11],[3,6,9,12]]
+[[1],[2],[3]]
+TypeError
+```
+
+### Limitations and Contract
+
+The implementation assumes a non-empty, rectangular 2D array. Notice the following edge cases:
+- **Empty matrix (`[]`)**: Calling `transpose([])` throws a `TypeError` because `arr[0]` is `undefined` and cannot be mapped over.
+- **Ragged matrices**: If rows have varying lengths, indexing based on `arr[0]` produces `undefined` values for any row shorter than `arr[0]`.
 
 @[Further reading](/js/s/matrix-data-structure#transpose)
