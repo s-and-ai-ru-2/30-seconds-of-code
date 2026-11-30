@@ -47,21 +47,27 @@ prefixes.map(prefix => (prefix ? prefix + capitalizedProp : prop));
 // ]
 ```
 
-Finally, you can use `Array.prototype.findIndex()` to check if `Document.body` has one of the prefixed properties defined in its `CSSStyleDeclaration` object. If it does, you can return the prefixed property, otherwise you can return `null`.
+Finally, you can use `Array.prototype.findIndex()` to check if `Document.body` has one of the prefixed properties defined in its `CSSStyleDeclaration` object. If it does, you can return the prefixed property, otherwise you can return `null`. The optional `style` argument below lets the same lookup be demonstrated with a fixed browser-style fixture; ordinary calls still inspect `document.body.style`.
 
 ```js
-const prefix = prop => {
+const prefix = (prop, style = document.body.style) => {
   const capitalizedProp = prop.charAt(0).toUpperCase() + prop.slice(1);
   const prefixes = ['', 'webkit', 'moz', 'ms', 'o'];
   const i = prefixes.findIndex(
     prefix =>
-      typeof document.body.style[prefix ? prefix + capitalizedProp : prop] !==
-      'undefined'
+      typeof style[prefix ? prefix + capitalizedProp : prop] !== 'undefined'
   );
   return i !== -1 ? (i === 0 ? prop : prefixes[i] + capitalizedProp) : null;
 };
 
-prefix('appearance');
-// 'appearance' on a supported browser, otherwise 'webkitAppearance',
-//   'mozAppearance', 'msAppearance' or 'oAppearance'
+const appearanceStyle = { webkitAppearance: '' };
+console.log(prefix('appearance', appearanceStyle));
+console.log(prefix('backdropFilter', appearanceStyle));
+```
+
+For this fixture, the input property is `'appearance'` and the style object exposes only `webkitAppearance`, so the intermediate matching key is `webkitAppearance` and the result is `'webkitAppearance'`. The boundary input `'backdropFilter'` is also a valid CSS property name, but none of its five candidate keys is present in this fixture, so the result is `null`. In a real browser, the available `CSSStyleDeclaration` keys decide the result; this helper does not guarantee that a property is supported in every browser.
+
+```text
+webkitAppearance
+null
 ```

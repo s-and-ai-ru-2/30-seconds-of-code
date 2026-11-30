@@ -1,0 +1,50 @@
+{
+  "article": "content/snippets/js/s/prefix-css-property.md",
+  "input": {
+    "property": "appearance",
+    "style": {
+      "webkitAppearance": ""
+    }
+  },
+  "expected_output": [
+    "webkitAppearance",
+    "null"
+  ],
+  "actual_output": [
+    "webkitAppearance",
+    "null"
+  ],
+  "boundary": {
+    "property": "backdropFilter",
+    "style": {
+      "webkitAppearance": ""
+    },
+    "expected": null,
+    "actual": null
+  },
+  "variations": [
+    {"name": "unprefixed", "property": "color", "style": {"color": ""}, "expected": "color", "actual": "color"},
+    {"name": "webkit", "property": "appearance", "style": {"webkitAppearance": ""}, "expected": "webkitAppearance", "actual": "webkitAppearance"},
+    {"name": "moz", "property": "appearance", "style": {"mozAppearance": ""}, "expected": "mozAppearance", "actual": "mozAppearance"},
+    {"name": "ms", "property": "appearance", "style": {"msAppearance": ""}, "expected": "msAppearance", "actual": "msAppearance"},
+    {"name": "o", "property": "appearance", "style": {"oAppearance": ""}, "expected": "oAppearance", "actual": "oAppearance"},
+    {"name": "unsupported-boundary", "property": "backdropFilter", "style": {}, "expected": null, "actual": null}
+  ],
+  "deliberate_wrong_result_rejected": true,
+  "markdown_render": {
+    "status": "passed",
+    "artifact": "rendered.html",
+    "expected_output_visible": true
+  },
+  "tool_versions": {
+    "python": "Python 3.14.7",
+    "node": "v26.13.1",
+    "npm": "11.20.0"
+  },
+  "full_site_build": {
+    "command": "python3 work/R52-T042/check.py && npm run build",
+    "status": "passed",
+    "pages_built": 909,
+    "telemetry_disabled": true
+  }
+}

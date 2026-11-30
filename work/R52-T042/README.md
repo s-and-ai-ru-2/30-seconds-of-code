@@ -1,0 +1,1 @@
+Verification artifacts for R52-T042: run `python3 work/R52-T042/check.py` to execute the published example, check the documented browser-style cases, verify the Markdown render, and record the results. The full site build was attempted; its environment limitation is described in `build-status.txt`.

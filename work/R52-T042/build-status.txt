@@ -1,0 +1,14 @@
+R52-T042 verification record
+Date: 2026-11-30
+
+Focused checker and required build command:
+Command: python3 work/R52-T042/check.py && npm run build
+Result: Passed. The focused checker verified the published example, six browser-style states, the deliberate wrong-result probe, and Markdown rendering. Astro built all 909 pages.
+
+Tool environment:
+Node: v26.13.1
+npm: 11.20.0
+Python: 3.14.7
+ASTRO_TELEMETRY_DISABLED=1 was set so Astro would not write telemetry preferences outside the workspace.
+
+The input, expected and actual output, bounded browser-style variations, and rendered HTML are recorded in this directory.

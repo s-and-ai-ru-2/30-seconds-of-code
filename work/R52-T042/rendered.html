@@ -1,0 +1,46 @@
+<p>Sometimes, you want to use a <strong>CSS property</strong> that is <strong>not yet supported by all browsers</strong>. Browsers often support these properties by using a <strong>vendor prefix</strong>, which is a string that is prepended to the property name. For example, Safari uses <code>-webkit-</code>, Firefox uses <code>-moz-</code> etc.</p>
+<p>But how can you <strong>detect if a browser supports a certain CSS property</strong>? And how can you prefix a CSS property based on the current browser? Luckily, the <code>CSSStyleDeclaration</code> interface exposes dashed and camel-cased attributes for all supported CSS properties.</p>
+<p>In order to use this interface, you can access the <code>style</code> property of the <code>Document.body</code> object. Then, you can <strong>check if the property is defined</strong> as-is or with a vendor prefix.</p>
+<pre><code class="language-js">// Check if the 'appearance' property is defined
+typeof document.body.style.appearance !== 'undefined';
+
+// Check explicitly for the 'webkitAppearance' property
+typeof document.body.style.webkitAppearance !== 'undefined';
+</code></pre>
+<p>This is pretty simple to check for a specific property or browser environment, but it's a hassle to do this for multiple properties and browsers. As <strong>browser prefixes are well-known</strong>, you can use an array of prefixes to check against each one of them.</p>
+<pre><code class="language-js">// Known browser prefixes (empty string for the default property)
+const prefixes = ['', 'webkit', 'moz', 'ms', 'o'];
+</code></pre>
+<p>Prefixed properties can be checked, using the <strong>camel-cased attribute</strong> of the <code>CSSStyleDeclaration</code> interface. You can use <code>String.prototype.charAt()</code> and <code>String.prototype.toUpperCase()</code> to <strong>capitalize the property name</strong>, which will be appended to the vendor prefix string.</p>
+<pre><code class="language-js">const prop = 'appearance';
+const prefixes = ['', 'webkit', 'moz', 'ms', 'o'];
+const capitalizedProp = prop.charAt(0).toUpperCase() + prop.slice(1);
+
+prefixes.map(prefix => (prefix ? prefix + capitalizedProp : prop));
+// [
+//  'appearance',
+//  'webkitAppearance',
+//  'mozAppearance',
+//  'msAppearance',
+//  'oAppearance'
+// ]
+</code></pre>
+<p>Finally, you can use <code>Array.prototype.findIndex()</code> to check if <code>Document.body</code> has one of the prefixed properties defined in its <code>CSSStyleDeclaration</code> object. If it does, you can return the prefixed property, otherwise you can return <code>null</code>. The optional <code>style</code> argument below lets the same lookup be demonstrated with a fixed browser-style fixture; ordinary calls still inspect <code>document.body.style</code>.</p>
+<pre><code class="language-js">const prefix = (prop, style = document.body.style) => {
+  const capitalizedProp = prop.charAt(0).toUpperCase() + prop.slice(1);
+  const prefixes = ['', 'webkit', 'moz', 'ms', 'o'];
+  const i = prefixes.findIndex(
+    prefix =>
+      typeof style[prefix ? prefix + capitalizedProp : prop] !== 'undefined'
+  );
+  return i !== -1 ? (i === 0 ? prop : prefixes[i] + capitalizedProp) : null;
+};
+
+const appearanceStyle = { webkitAppearance: '' };
+console.log(prefix('appearance', appearanceStyle));
+console.log(prefix('backdropFilter', appearanceStyle));
+</code></pre>
+<p>For this fixture, the input property is <code>'appearance'</code> and the style object exposes only <code>webkitAppearance</code>, so the intermediate matching key is <code>webkitAppearance</code> and the result is <code>'webkitAppearance'</code>. The boundary input <code>'backdropFilter'</code> is also a valid CSS property name, but none of its five candidate keys is present in this fixture, so the result is <code>null</code>. In a real browser, the available <code>CSSStyleDeclaration</code> keys decide the result; this helper does not guarantee that a property is supported in every browser.</p>
+<pre><code class="language-text">webkitAppearance
+null
+</code></pre>
