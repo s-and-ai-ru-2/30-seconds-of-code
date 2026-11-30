@@ -1,0 +1,43 @@
+{
+  "task": "R52-T032",
+  "article": "content/snippets/js/s/prevent-string-being-escaped.md",
+  "inputs": {
+    "worked_template": "C:\\web\\index.html",
+    "empty_template": "",
+    "newline_template": "\\n"
+  },
+  "expected": {
+    "path": "C:webindex.html",
+    "unescapedPath": "C:\\web\\index.html",
+    "emptyRaw": "",
+    "cookedNewline": "\n",
+    "rawNewline": "\\n"
+  },
+  "actual": {
+    "path": "C:webindex.html",
+    "unescapedPath": "C:\\web\\index.html",
+    "emptyRaw": "",
+    "cookedNewline": "\n",
+    "rawNewline": "\\n"
+  },
+  "lengths": {
+    "path": 15,
+    "unescapedPath": 17,
+    "emptyRaw": 0,
+    "cookedNewline": 1,
+    "rawNewline": 2
+  },
+  "published_comments": {
+    "path": "'C:webindex.html'",
+    "unescapedPath": "'C:\\\\web\\\\index.html'",
+    "emptyRaw": "''",
+    "cookedNewline": "'\\n'",
+    "rawNewline": "'\\\\n'"
+  },
+  "deliberate_wrong_result_exit_code": 1,
+  "tools": {
+    "node": "v26.13.1",
+    "npm": "11.20.0",
+    "python": "3.14.7"
+  }
+}
