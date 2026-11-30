@@ -17,6 +17,9 @@ As usual, JavaScript provides a way to achieve this using `Window.getSelection()
 const getSelectedText = () => window.getSelection().toString();
 
 getSelectedText(); // 'Lorem ipsum'
+
+// With no text selected, the browser returns an empty string.
+getSelectedText(); // ''
 ```
 
 > [!NOTE]

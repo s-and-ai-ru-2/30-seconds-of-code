@@ -1,0 +1,17 @@
+{
+  "inputs": [
+    "Lorem ipsum",
+    ""
+  ],
+  "expected": [
+    "Lorem ipsum",
+    ""
+  ],
+  "actual": [
+    "Lorem ipsum",
+    ""
+  ],
+  "runner_output": "{\"input\":[\"Lorem ipsum\",\"\"],\"expected\":[\"Lorem ipsum\",\"\"],\"actual\":[\"Lorem ipsum\",\"\"]}",
+  "node": "v26.13.1",
+  "python": "3.9.6"
+}
