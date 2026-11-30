@@ -18,8 +18,27 @@ const query = "Where's Waldø?";
 const locale = "en-US";
 const campaign = "promo_email";
 
+// Step-by-step string interpolation derivation:
+// 1. Initial base and parameter key: "https://examp.le?q="
+// 2. Query interpolation: appends raw "Where's Waldø?" without percent-encoding
+// 3. Delimiter and second key: "&lang="
+// 4. Locale interpolation: appends "en-US"
+// 5. Delimiter and third key: "&from="
+// 6. Campaign interpolation: appends "promo_email"
 const url = `https://examp.le?q=${query}&lang=${locale}&from=${campaign}`;
-// "https://examp.le?q=Where's Waldø?&lang=en-US&from=promo_email"
+console.log(url);
+
+// Boundary: parameter containing unencoded query delimiters ('&' and '=')
+const boundaryQuery = "a&b=c";
+const boundaryUrl = `https://examp.le?q=${boundaryQuery}&lang=${locale}&from=${campaign}`;
+console.log(boundaryUrl);
+```
+
+Executing this produces the following outputs:
+
+```text
+https://examp.le?q=Where's Waldø?&lang=en-US&from=promo_email
+https://examp.le?q=a&b=c&lang=en-US&from=promo_email
 ```
 
 As you can see, template literals aren't well-suited for URLs, as they won't **encode special characters**. If you've worked with JavaScript for any amount of time, you might reach for `encodeURIComponent()` to fix this:

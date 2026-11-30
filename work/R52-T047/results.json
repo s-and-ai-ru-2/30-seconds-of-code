@@ -1,0 +1,41 @@
+{
+  "task": "R52-T047",
+  "article": "content/snippets/js/s/construct-url.md",
+  "tool_versions": {
+    "python": "3.9.6",
+    "node": "v24.19.0",
+    "npm": "11.17.0"
+  },
+  "expected_output": [
+    "https://examp.le?q=Where's Wald\u00f8?&lang=en-US&from=promo_email",
+    "https://examp.le?q=a&b=c&lang=en-US&from=promo_email"
+  ],
+  "actual_output": [
+    "https://examp.le?q=Where's Wald\u00f8?&lang=en-US&from=promo_email",
+    "https://examp.le?q=a&b=c&lang=en-US&from=promo_email"
+  ],
+  "step_by_step_derivation": [
+    {
+      "step": 1,
+      "description": "Base with query",
+      "state": "https://examp.le?q=Where's Wald\u00f8?"
+    },
+    {
+      "step": 2,
+      "description": "Append locale",
+      "state": "https://examp.le?q=Where's Wald\u00f8?&lang=en-US"
+    },
+    {
+      "step": 3,
+      "description": "Append campaign",
+      "state": "https://examp.le?q=Where's Wald\u00f8?&lang=en-US&from=promo_email"
+    },
+    {
+      "step": "boundary",
+      "description": "Unencoded delimiter parameter injection",
+      "state": "https://examp.le?q=a&b=c&lang=en-US&from=promo_email"
+    }
+  ],
+  "deliberate_wrong_result_rejected": true,
+  "status": "PASS"
+}
