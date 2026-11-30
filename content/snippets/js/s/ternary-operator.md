@@ -24,6 +24,17 @@ if (someCondition) {
 const x = someCondition ? 10 : 20;
 ```
 
+The condition is evaluated first. With `someCondition` set to `true`, the ternary expression selects `10`; with `false`, it selects `20`. The selected value does not need to be truthy. For example, `true ? 0 : 5` evaluates to `0`.
+
+```js
+const someCondition = true;
+const x = someCondition ? 10 : 20;
+console.log(x); // 10
+
+const boundaryValue = true ? 0 : 5;
+console.log(boundaryValue); // 0
+```
+
 As you can tell from the above example, the ternary operator is shorter than using an `if...else` statement and allows us to assign the resulting value to a variable, provided the condition is pretty much a one-liner. A useful result of this is that we can use the ternary operator for arrow functions with implicit returns:
 
 ```js
