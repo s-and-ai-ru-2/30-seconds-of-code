@@ -20,7 +20,7 @@ Before we begin, let's establish a simple **tokenization** strategy. As we're on
 const tokenize = str =>
   str
     .split(/[^a-z0-9\-']+/i)
-    .filter(tkn => !tkn.length < 2)
+    .filter(tkn => tkn.length >= 2)
     .map(tkn => tkn.toLowerCase());
 
 const text = 'The quick brown fox jumps over the lazy dog.';
@@ -28,7 +28,7 @@ const tokens = tokenize(text);
 // ['the', 'quick', 'brown', 'fox', 'jumps', 'over', 'the', 'lazy', 'dog']
 ```
 
-All we're doing here is matching characters other than alphanumeric characters, hyphens, and apostrophes and splitting the text into words. We're also filtering out short words and converting all words to lowercase for easier comparison.
+The tokenizer splits on characters other than letters, digits, hyphens, and apostrophes. Its invariant is that every returned token has at least two characters and is lowercase. For example, `The` becomes `the`, while the one-character token `a` is removed. An empty or punctuation-only input produces no tokens. The filter checks token length directly so the boundary is explicit.
 
 ## Stopword removal
 
