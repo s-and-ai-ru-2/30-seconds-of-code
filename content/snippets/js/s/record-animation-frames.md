@@ -23,6 +23,8 @@ Our `start` function will check if the recording is already running and return i
 
 Our `stop` function will simply check if the recording is already stopped and return if it is. If it is running, we set `running` to `false` and cancel the animation frame using `cancelAnimationFrame()`.
 
+Each call to `run()` keeps one animation frame request outstanding. After that frame fires, the callback schedules the next one only if `running` is still `true`. The recorder therefore stores a fixed amount of scheduling state, even when it runs for many frames. Stopping before the first repaint cancels the pending request.
+
 Finally, if the `autoStart` argument is `true`, we call `start` when the function is invoked. If it is set to `false`, we require the user to call `start` manually.
 
 ```js
@@ -64,4 +66,10 @@ recorder.start();
 
 const recorder2 = recordAnimationFrames(cb, false);
 // `start` needs to be explicitly called to begin recording frames
+
+let calls = 0;
+const stoppedBeforeFirstFrame = recordAnimationFrames(() => calls++, false);
+stoppedBeforeFirstFrame.start();
+stoppedBeforeFirstFrame.stop();
+console.log(calls); // 0
 ```
