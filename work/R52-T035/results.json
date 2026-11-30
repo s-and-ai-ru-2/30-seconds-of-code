@@ -1,0 +1,95 @@
+{
+  "task": "R52-T035",
+  "article": "content/snippets/js/s/smallfuck-interpreter.md",
+  "inputs": {
+    "workedSimple": [
+      "*>*>>*>>>*>*",
+      "00101100"
+    ],
+    "workedSkipLoop": [
+      "[[]*>*>*>]",
+      "000"
+    ],
+    "workedRightLeft": [
+      "*>[[]*>]<*",
+      "100"
+    ],
+    "workedNested1": [
+      "[*>[>*>]>]",
+      "11001"
+    ],
+    "workedNested2": [
+      "[>[*>*>*>]>]",
+      "10110"
+    ],
+    "workedBitOpt": [
+      "**>*>*>**",
+      "000"
+    ],
+    "leftOutOfBounds": [
+      "<*",
+      "00"
+    ],
+    "rightOutOfBounds": [
+      ">>*",
+      "00"
+    ],
+    "emptyCode": [
+      "",
+      "101"
+    ],
+    "emptyTape": [
+      "*",
+      ""
+    ],
+    "commentsOnly": [
+      "abc",
+      "101"
+    ]
+  },
+  "expected": {
+    "workedSimple": "11111111",
+    "workedSkipLoop": "000",
+    "workedRightLeft": "100",
+    "workedNested1": "01100",
+    "workedNested2": "10101",
+    "workedBitOpt": "011",
+    "leftOutOfBounds": "00",
+    "rightOutOfBounds": "00",
+    "emptyCode": "101",
+    "emptyTape": "",
+    "commentsOnly": "101"
+  },
+  "actual": {
+    "workedSimple": "11111111",
+    "workedSkipLoop": "000",
+    "workedRightLeft": "100",
+    "workedNested1": "01100",
+    "workedNested2": "10101",
+    "workedBitOpt": "011",
+    "leftOutOfBounds": "00",
+    "rightOutOfBounds": "00",
+    "emptyCode": "101",
+    "emptyTape": "",
+    "commentsOnly": "101"
+  },
+  "published_comments": {
+    "workedSimple": "'11111111'",
+    "workedSkipLoop": "'000'",
+    "workedRightLeft": "'100'",
+    "workedNested1": "'01100'",
+    "workedNested2": "'10101'",
+    "workedBitOpt": "'011'",
+    "leftOutOfBounds": "'00'",
+    "rightOutOfBounds": "'00'",
+    "emptyCode": "'101'",
+    "emptyTape": "''",
+    "commentsOnly": "'101'"
+  },
+  "deliberate_wrong_result_exit_code": 1,
+  "tools": {
+    "node": "v26.13.1",
+    "npm": "11.20.0",
+    "python": "3.14.7"
+  }
+}

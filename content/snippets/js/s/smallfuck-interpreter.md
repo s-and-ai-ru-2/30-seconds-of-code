@@ -211,7 +211,7 @@ const parseCode = code =>
 Let's test this optimization with a simple example:
 
 ```js
-smallfuckInterpreter('**>*>*>**', '000'); // '011
+smallfuckInterpreter('**>*>*>**', '000'); // '011'
 ```
 
 ### Pointer movement optimization
@@ -397,3 +397,24 @@ const smallfuckInterpreter = (code, tape) => {
 ```
 
 </details>
+
+Use fixed `(code, tape)` inputs to verify both the worked examples and the termination boundaries checked by `boundCheck` and `codeCompleteCheck`:
+
+```js
+// Worked examples from the article (fixed deterministic fixtures)
+const workedSimple = smallfuckInterpreter('*>*>>*>>>*>*', '00101100');  // '11111111'
+const workedSkipLoop = smallfuckInterpreter('[[]*>*>*>]', '000');    // '000'
+const workedRightLeft = smallfuckInterpreter('*>[[]*>]<*', '100');   // '100'
+const workedNested1 = smallfuckInterpreter('[*>[>*>]>]', '11001');  // '01100'
+const workedNested2 = smallfuckInterpreter('[>[*>*>*>]>]', '10110'); // '10101'
+const workedBitOpt = smallfuckInterpreter('**>*>*>**', '000');      // '011'
+
+// Boundary cases for boundCheck and codeCompleteCheck
+const leftOutOfBounds = smallfuckInterpreter('<*', '00');             // '00'
+const rightOutOfBounds = smallfuckInterpreter('>>*', '00');           // '00'
+const emptyCode = smallfuckInterpreter('', '101');                   // '101'
+const emptyTape = smallfuckInterpreter('*', '');                      // ''
+const commentsOnly = smallfuckInterpreter('abc', '101');             // '101'
+```
+
+These checks use pure string fixtures without random values, dates or external state. For `smallfuckInterpreter('<*', '00')`, `tapeData` has length `2` and `parseCode('<*')` produces `[['<', 1], '*']`. On step `0`, `boundCheck(2)(0)` is `false` and `tapePointer` becomes `-1`. On step `1`, `boundCheck(2)(-1)` returns `true` (`-1 < 0`), halting before `*` runs so the tape stays `'00'`. Similarly, `smallfuckInterpreter('>>*', '00')` moves `tapePointer` to `2`, triggering `boundCheck(2)(2)` (`2 >= 2`). For `smallfuckInterpreter('', '101')`, `codeData` has length `0`, so `codeCompleteCheck(0)(0)` returns `true` (`0 == 0`) on the first iteration and returns `'101'`.
