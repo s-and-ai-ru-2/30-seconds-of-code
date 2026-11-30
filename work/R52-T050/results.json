@@ -1,0 +1,36 @@
+{
+  "task": "R52-T050",
+  "article": "content/snippets/js/s/check-array-values-are-truthy.md",
+  "tool_versions": {
+    "python": "3.9.6",
+    "node": "v24.19.0",
+    "npm": "11.17.0"
+  },
+  "expected_output": [
+    "true",
+    "true",
+    "true",
+    "false"
+  ],
+  "actual_output": [
+    "true",
+    "true",
+    "true",
+    "false"
+  ],
+  "mutation_testing": {
+    "mutant_operation": "arr.every -> arr.some",
+    "mutant_output": [
+      "true",
+      "true",
+      "false",
+      "true"
+    ],
+    "distinguishing_test": "all([1, 0, 3])",
+    "correct_result": false,
+    "mutant_result": true,
+    "mutant_killed": true
+  },
+  "deliberate_wrong_result_rejected": true,
+  "status": "PASS"
+}
