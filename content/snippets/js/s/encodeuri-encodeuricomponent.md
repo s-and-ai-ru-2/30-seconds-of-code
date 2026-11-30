@@ -22,6 +22,16 @@ encodeURIComponent(partOfURL); // Good, escapes special characters
 
 encodeURIComponent(fullURL);  // Bad, encoded URL is not valid
 // 'https%3A%2F%2Fmy-website.com%2Fmy-page%3Fquery%3D%22a%25b%22%26user%3D1'
+
+// An empty component stays empty.
+encodeURIComponent(''); // ''
+```
+
+`encodeURIComponent()` returns an encoded component. `URLSearchParams` is an alternative when building a query string because it also adds the key and value structure:
+
+```js
+new URLSearchParams({ value: partOfURL }).toString();
+// 'value=my-page%23with%2Cspeci%40l%26%2F%22characters%22%3F'
 ```
 
 ## encodeURI()
@@ -36,5 +46,5 @@ encodeURI(partOfURL); // Bad, does not escape all special characters
 // 'my-page#with,speci@l&/%22characters%22?'
 
 encodeURI(fullURL);  // Good, encoded URL is valid
-// 'https://my-website.com/my-page?query=%22this%25thing%22&user=1'
+// 'https://my-website.com/my-page?query=%22a%25b%22&user=1'
 ```

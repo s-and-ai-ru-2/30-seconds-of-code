@@ -1,0 +1,32 @@
+{
+  "inputs": {
+    "partOfURL": "my-page#with,speci@l&/\"characters\"?",
+    "fullURL": "https://my-website.com/my-page?query=\"a%b\"&user=1",
+    "queryValue": "my-page#with,speci@l&/\"characters\"?",
+    "emptyComponent": ""
+  },
+  "expected": {
+    "encodedPart": "my-page%23with%2Cspeci%40l%26%2F%22characters%22%3F",
+    "encodedFullURL": "https%3A%2F%2Fmy-website.com%2Fmy-page%3Fquery%3D%22a%25b%22%26user%3D1",
+    "queryString": "value=my-page%23with%2Cspeci%40l%26%2F%22characters%22%3F",
+    "emptyComponent": ""
+  },
+  "actual": {
+    "encodedPart": "my-page%23with%2Cspeci%40l%26%2F%22characters%22%3F",
+    "encodedFullURL": "https%3A%2F%2Fmy-website.com%2Fmy-page%3Fquery%3D%22a%25b%22%26user%3D1",
+    "queryString": "value=my-page%23with%2Cspeci%40l%26%2F%22characters%22%3F",
+    "emptyComponent": ""
+  },
+  "uri_method": {
+    "expected": {
+      "encodedPart": "my-page#with,speci@l&/%22characters%22?",
+      "encodedFullURL": "https://my-website.com/my-page?query=%22a%25b%22&user=1"
+    },
+    "actual": {
+      "encodedPart": "my-page#with,speci@l&/%22characters%22?",
+      "encodedFullURL": "https://my-website.com/my-page?query=%22a%25b%22&user=1"
+    }
+  },
+  "node": "v26.13.1",
+  "python": "3.9.6"
+}
