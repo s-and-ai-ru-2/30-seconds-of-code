@@ -16,10 +16,26 @@ What if I told you there's an easier way to get the numeric value from an input 
 ```js
 const quantityInput = document.getElementById('quantity-input');
 let quantity;
+
 // Bad: parseFloat() converts the string to a number
+// Intermediate state: quantityInput.value is the string '20'
 quantity = parseFloat(quantityInput.value);
-// Good: returns a numeric value
+
+// Good: returns a numeric value directly from the DOM property
 quantity = quantityInput.valueAsNumber;
+
+console.log(`${typeof quantityInput.value}:${quantityInput.value} -> ${typeof quantity}:${quantity}`);
+
+// Boundary: an empty input field yields NaN
+quantityInput.value = '';
+console.log(`${typeof quantityInput.valueAsNumber}:${quantityInput.valueAsNumber}`);
+```
+
+Given an `<input id="quantity-input" type="number" value="20" />`, this outputs:
+
+```text
+string:20 -> number:20
+number:NaN
 ```
 
 As usual, this comes with a caveat which is that it only works for `type="number"` inputs (although that's probably where you need it the most). On a side note, you can also use `HTMLInputElement.valueAsDate` to get a `Date` object from a `type="date"` input, which might also come in handy in some cases.

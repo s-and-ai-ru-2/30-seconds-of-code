@@ -1,0 +1,41 @@
+{
+  "task": "R52-T046",
+  "article": "content/snippets/js/s/value-as-number.md",
+  "tool_versions": {
+    "python": "3.9.6",
+    "node": "v24.19.0",
+    "npm": "11.17.0"
+  },
+  "expected_output": [
+    "string:20 -> number:20",
+    "number:NaN"
+  ],
+  "actual_output": [
+    "string:20 -> number:20",
+    "number:NaN"
+  ],
+  "intermediate_values": {
+    "initial_value": {
+      "type": "string",
+      "value": "20"
+    },
+    "parsed_float": {
+      "type": "number",
+      "value": 20
+    },
+    "value_as_number": {
+      "type": "number",
+      "value": 20
+    },
+    "boundary_empty_value": {
+      "type": "string",
+      "value": ""
+    },
+    "boundary_value_as_number": {
+      "type": "number",
+      "value": "NaN"
+    }
+  },
+  "deliberate_wrong_result_rejected": true,
+  "status": "PASS"
+}
