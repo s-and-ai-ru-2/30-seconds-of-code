@@ -21,16 +21,20 @@ Here's the most basic version of a function that takes a `class` and converts it
 
 ```js
 const singletonify = (className) => {
-  return new Proxy(className.prototype.constructor, {
+  const handler = {
     instance: null,
-    construct: (target, argumentsList) => {
-      if (!this.instance)
-        this.instance = new target(...argumentsList);
-      return this.instance;
+    construct(target, argumentsList) {
+      if (!handler.instance)
+        handler.instance = new target(...argumentsList);
+      return handler.instance;
     }
-  });
+  };
+
+  return new Proxy(className, handler);
 }
 ```
+
+The invariant is that each proxy returns the same object for every `new` call. The first call constructs the object and fixes its state. Later calls return that object without running the constructor again, so their arguments have no effect.
 
 And here is a simple practical example to better understand what it does:
 
@@ -45,7 +49,7 @@ class MyClass {
   }
 }
 
-MySingletonClass = singletonify(MyClass);
+const MySingletonClass = singletonify(MyClass);
 
 const myObj = new MySingletonClass('first');
 myObj.printMsg();           // 'first'
@@ -53,4 +57,65 @@ const myObj2 = new MySingletonClass('second');
 myObj2.printMsg();           // 'first'
 ```
 
-In the above example, you can see that the second time `MySingletonClass` is instantiated, nothing happens. This is due to the fact that an instance already exists, so it is returned instead of a new object being created. As mentioned, this is a bare-bones implementation of a `singletonify` function. It can be extended to modify the behavior further or use some of the data passed to the constructor in later calls to update the `instance` it holds.
+The output is:
+
+```text
+first
+first
+```
+
+The second construction returns the first object, so the second message remains `first`.
+
+An empty constructor call follows the same rule. The first call creates the instance with `undefined` as its message. A later call with a message still returns that instance:
+
+```js
+class EmptyMessage {
+  constructor(msg) {
+    this.msg = msg;
+  }
+}
+
+const EmptyMessageSingleton = singletonify(EmptyMessage);
+const emptyMessage = new EmptyMessageSingleton();
+const ignoredMessage = new EmptyMessageSingleton('later');
+
+console.log(emptyMessage === ignoredMessage); // true
+console.log(ignoredMessage.msg);              // undefined
+```
+
+The output is:
+
+```text
+true
+undefined
+```
+
+The invariant also applies to different classes independently. These bounded checks cover repeated calls, changing arguments, an empty argument list, a `null` value and separate singleton proxies:
+
+```js
+import assert from 'node:assert/strict';
+
+class Box {
+  constructor(value) {
+    this.value = value;
+  }
+}
+
+const BoxSingleton = singletonify(Box);
+const firstBox = new BoxSingleton(1);
+assert.equal(new BoxSingleton(2), firstBox);
+assert.equal(new BoxSingleton(), firstBox);
+assert.equal(new BoxSingleton(null), firstBox);
+assert.equal(firstBox.value, 1);
+
+const OtherBoxSingleton = singletonify(Box);
+const otherBox = new OtherBoxSingleton(2);
+assert.notEqual(otherBox, firstBox);
+assert.equal(new OtherBoxSingleton(3), otherBox);
+
+class OtherClass {}
+const OtherClassSingleton = singletonify(OtherClass);
+assert.equal(new OtherClassSingleton(), new OtherClassSingleton());
+```
+
+Each assertion checks the invariant directly: the first object and its state persist for one proxy, while separate proxies keep separate instances.

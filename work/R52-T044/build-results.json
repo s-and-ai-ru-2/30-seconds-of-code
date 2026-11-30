@@ -1,0 +1,19 @@
+{
+  "command": "npm run build",
+  "status": "passed",
+  "node": "v24.22.3",
+  "npm": "11.19.1",
+  "python": "3.14.7",
+  "astro_telemetry": "disabled for local build",
+  "build_output": "909 pages built",
+  "rendered_article": "dist/js/s/singleton-proxy/index.html",
+  "rendered_code_blocks": 6,
+  "render_checks": {
+    "singletonify implementation": true,
+    "literal fixture output": true,
+    "boundary example": true,
+    "invariant variations": true,
+    "existing proxy introduction link": true
+  },
+  "build_context": "The pre-existing local edit to content/snippets/js/s/store-dom-items.md breaks repository front matter parsing. It was temporarily replaced by its checked-in version for this build and restored immediately afterward."
+}
