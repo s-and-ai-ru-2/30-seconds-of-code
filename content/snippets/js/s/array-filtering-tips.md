@@ -18,8 +18,14 @@ If you are looking for a single result in an array, you can use `Array.prototype
 ```js
 const arr = [1, 2, 3, 4, 5];
 
-arr.find(x => x > 3); // 4
+const firstMatch = arr.find(x => x > 3);
+console.log(firstMatch); // 4
+
+const noMatch = arr.find(x => x > 5);
+console.log(noMatch); // undefined
 ```
+
+`find()` returns one matching element, not an array. When no element matches, it returns `undefined`; check for that result before using it as an object or number. Use `filter()` instead when you need every match or an empty array when none match.
 
 Additionally, if the condition is a simple equality check, you can also use `Array.prototype.indexOf()`. While not as pretty as the other two, it can be significantly faster, as there's no overhead from using a comparator function.
 
