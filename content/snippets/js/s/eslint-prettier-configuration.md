@@ -84,7 +84,14 @@ export default [
 
 ## Package versions
 
-This setup is optimized for **ESLint & Prettier**, and revised for versions `9.24.0` and `3.5.3` of `eslint` and `prettier`, respectively. I also use `eslint-config-prettier` for compatibility between the two tools.
+This setup is optimized for **ESLint & Prettier**, and revised for versions `9.24.0` and `3.5.3` of `eslint` and `prettier`, respectively. These are the versions used to check this configuration, not minimum version requirements. To reproduce the example, use these exact versions. If you choose other versions, check that they still support the configuration options shown here. I also use `eslint-config-prettier` for compatibility between the two tools.
+
+The smallest valid parser setup still needs `ecmaVersion` and `sourceType` to match the code being linted. This configuration uses ECMAScript 2025 syntax in ES modules:
+
+```js
+const parserOptions = { ecmaVersion: 2025, sourceType: 'module' };
+parserOptions; // { ecmaVersion: 2025, sourceType: 'module' }
+```
 
 Finally, you'll notice an imported `globals.js` file. I'm not 100% sure where I got mine, but you can grab one from [this amazing GitHub repository](https://github.com/sindresorhus/globals) or install the package `globals` from npm. This file contains a list of **global variables** that are available in various environments, such as Node.js, browsers, and more. It helps ESLint understand which variables are defined globally in your code.
 
