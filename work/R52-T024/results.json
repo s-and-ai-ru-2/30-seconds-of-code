@@ -1,0 +1,74 @@
+{
+  "fixture": {
+    "input": "The quick brown fox jumps over the lazy dog.",
+    "expected": [
+      "the",
+      "quick",
+      "brown",
+      "fox",
+      "jumps",
+      "over",
+      "the",
+      "lazy",
+      "dog"
+    ],
+    "actual": [
+      "the",
+      "quick",
+      "brown",
+      "fox",
+      "jumps",
+      "over",
+      "the",
+      "lazy",
+      "dog"
+    ]
+  },
+  "variations": [
+    {
+      "name": "empty",
+      "input": "",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "name": "punctuation",
+      "input": "!!! ...",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "name": "one-character tokens",
+      "input": "a I x",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "name": "mixed case",
+      "input": "Alpha,,BETA",
+      "expected": [
+        "alpha",
+        "beta"
+      ],
+      "actual": [
+        "alpha",
+        "beta"
+      ]
+    },
+    {
+      "name": "hyphens and apostrophes",
+      "input": "state-of-the-art can't",
+      "expected": [
+        "state-of-the-art",
+        "can't"
+      ],
+      "actual": [
+        "state-of-the-art",
+        "can't"
+      ]
+    }
+  ],
+  "invariant": "Every returned token has at least two characters and is lowercase; only letters, digits, hyphens, and apostrophes remain.",
+  "node": "v26.13.1",
+  "python": "3.9.6"
+}
