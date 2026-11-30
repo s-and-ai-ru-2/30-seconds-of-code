@@ -86,6 +86,13 @@ export default [
 
 This setup is optimized for **ESLint & Prettier**, and revised for versions `9.24.0` and `3.5.3` of `eslint` and `prettier`, respectively. These are the versions used to check this configuration, not minimum version requirements. To reproduce the example, use these exact versions. If you choose other versions, check that they still support the configuration options shown here. I also use `eslint-config-prettier` for compatibility between the two tools.
 
+You can record the tested versions in your project configuration like this:
+
+```js
+const packageVersions = { eslint: '9.24.0', prettier: '3.5.3' };
+packageVersions; // { eslint: '9.24.0', prettier: '3.5.3' }
+```
+
 The smallest valid parser setup still needs `ecmaVersion` and `sourceType` to match the code being linted. This configuration uses ECMAScript 2025 syntax in ES modules:
 
 ```js
