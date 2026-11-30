@@ -41,11 +41,45 @@ const caesarCipher = (str, shift, decrypt = false) => {
     .join('');
 };
 
-caesarCipher('Hello World!', 23); // 'Ebiil Tloia!'
-caesarCipher('Hello World!', -3); // 'Ebiil Tloia!'
-caesarCipher('Ebiil Tloia!', 23, true); // 'Hello World!'
-caesarCipher('Ebiil Tloia!', -3, true); // 'Hello World!'
+const enc23 = caesarCipher('Hello World!', 23);         // 'Ebiil Tloia!'
+const encNeg3 = caesarCipher('Hello World!', -3);       // 'Ebiil Tloia!'
+const dec23 = caesarCipher('Ebiil Tloia!', 23, true);   // 'Hello World!'
+const decNeg3 = caesarCipher('Ebiil Tloia!', -3, true); // 'Hello World!'
+
+// Boundary cases: zero shift, empty string and non-Latin input
+const zeroShift = caesarCipher('Hello World!', 0);      // 'Hello World!'
+const emptyInput = caesarCipher('', 5);                 // ''
+const nonLatinOnly = caesarCipher('123!', 5);           // '123!'
 ```
+
+## Comparison with alphabet lookup
+
+An alternative implementation replaces the spread array and `String.fromCharCode()` arithmetic with a pre-rotated alphabet lookup and `String.prototype.replace()`.
+
+```js
+const caesarCipherLookup = (str, shift, decrypt = false) => {
+  const upper = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const lower = 'abcdefghijklmnopqrstuvwxyz';
+  const n = (((decrypt ? -shift : shift) % 26) + 26) % 26;
+  const shiftedUpper = upper.slice(n) + upper.slice(0, n);
+  const shiftedLower = lower.slice(n) + lower.slice(0, n);
+
+  return str.replace(/[A-Za-z]/g, char => {
+    const upperIndex = upper.indexOf(char);
+    if (upperIndex !== -1) return shiftedUpper[upperIndex];
+    return shiftedLower[lower.indexOf(char)];
+  });
+};
+
+const lookupEnc23 = caesarCipherLookup('Hello World!', 23);         // 'Ebiil Tloia!'
+const lookupEncNeg3 = caesarCipherLookup('Hello World!', -3);       // 'Ebiil Tloia!'
+const lookupDec23 = caesarCipherLookup('Ebiil Tloia!', 23, true);   // 'Hello World!'
+const lookupZero = caesarCipherLookup('Hello World!', 0);           // 'Hello World!'
+const lookupEmpty = caesarCipherLookup('', 5);                      // ''
+const lookupNonLatin = caesarCipherLookup('123!', 5);               // '123!'
+```
+
+On `'Hello World!'` (`12` characters) with shift `23`, both functions compute normalized offset `n = 23` and return `'Ebiil Tloia!'`. `caesarCipher` spreads the string into a `12`-element array, runs `.map()` `12` times (including `' '` and `'!'`) to allocate a second `12`-element array and joins it. `caesarCipherLookup` builds `shiftedUpper` (`'XYZABCDEFGHIJKLMNOPQRSTUVW'`) and `shiftedLower` once, skips non-Latin characters and invokes its callback only `10` times without intermediate character arrays.
 
 > [!CAUTION]
 >
