@@ -122,18 +122,26 @@ tree.insert(1, 11, 'AC');
 tree.insert(1, 12, 'BC');
 tree.insert(12, 121, 'BG');
 
-[...tree.preOrderTraversal()].map(x => x.value);
-// ['AB', 'AC', 'BC', 'BCG']
+const preOrder = [...tree.preOrderTraversal()].map(x => x.value);
+// ['AB', 'AC', 'BC', 'BG']
 
-tree.root.value;              // 'AB'
-tree.root.hasChildren;        // true
+const rootValue = tree.root.value;                  // 'AB'
+const rootHasChildren = tree.root.hasChildren;      // true
 
-tree.find(12).isLeaf;         // false
-tree.find(121).isLeaf;        // true
-tree.find(121).parent.value;  // 'BC'
+const node12IsLeaf = tree.find(12).isLeaf;          // false
+const node121IsLeaf = tree.find(121).isLeaf;        // true
+const node121Parent = tree.find(121).parent.value;  // 'BC'
 
-tree.remove(12);
-
-[...tree.postOrderTraversal()].map(x => x.value);
+const removedExisting = tree.remove(12);            // true
+const postOrder = [...tree.postOrderTraversal()].map(x => x.value);
 // ['AC', 'AB']
+
+// Boundary cases: absent key and single-node root tree
+const removedMissing = tree.remove(99);             // false
+const foundMissing = tree.find(99);                 // undefined
+const singleNode = new Tree(0, 'ROOT');
+const singleIsLeaf = singleNode.root.isLeaf;        // true
+const singleHasChildren = singleNode.root.hasChildren; // false
 ```
+
+Inserting `(12, 121, 'BG')` adds child `121` to node `12`, so pre-order traversal yields `['AB', 'AC', 'BC', 'BG']`. Calling `tree.remove(12)` filters `root.children` from two nodes (`11`, `12`) down to `filtered` with one node (`11`). Reassigning `node.children = filtered` detaches node `12` and its subtree, so post-order traversal yields `['AC', 'AB']`. As boundary cases, `tree.remove(99)` keeps `filtered.length` equal to `1` and returns `false`, while a single-node `Tree(0, 'ROOT')` has `isLeaf` equal to `true`.

@@ -1,0 +1,97 @@
+{
+  "task": "R52-T031",
+  "article": "content/snippets/js/s/data-structures-tree.md",
+  "inputs": {
+    "tree_root": [
+      1,
+      "AB"
+    ],
+    "inserts": [
+      [
+        1,
+        11,
+        "AC"
+      ],
+      [
+        1,
+        12,
+        "BC"
+      ],
+      [
+        12,
+        121,
+        "BG"
+      ]
+    ],
+    "remove_existing": 12,
+    "boundary_absent_key": 99,
+    "boundary_single_node": [
+      0,
+      "ROOT"
+    ]
+  },
+  "expected": {
+    "preOrder": [
+      "AB",
+      "AC",
+      "BC",
+      "BG"
+    ],
+    "rootValue": "AB",
+    "rootHasChildren": true,
+    "node12IsLeaf": false,
+    "node121IsLeaf": true,
+    "node121Parent": "BC",
+    "removedExisting": true,
+    "postOrder": [
+      "AC",
+      "AB"
+    ],
+    "removedMissing": false,
+    "foundMissing": "undefined",
+    "singleIsLeaf": true,
+    "singleHasChildren": false
+  },
+  "actual": {
+    "preOrder": [
+      "AB",
+      "AC",
+      "BC",
+      "BG"
+    ],
+    "rootValue": "AB",
+    "rootHasChildren": true,
+    "node12IsLeaf": false,
+    "node121IsLeaf": true,
+    "node121Parent": "BC",
+    "removedExisting": true,
+    "postOrder": [
+      "AC",
+      "AB"
+    ],
+    "removedMissing": false,
+    "foundMissing": "undefined",
+    "singleIsLeaf": true,
+    "singleHasChildren": false
+  },
+  "published_comments": {
+    "preOrder": "['AB', 'AC', 'BC', 'BG']",
+    "rootValue": "'AB'",
+    "rootHasChildren": "true",
+    "node12IsLeaf": "false",
+    "node121IsLeaf": "true",
+    "node121Parent": "'BC'",
+    "removedExisting": "true",
+    "postOrder": "['AC', 'AB']",
+    "removedMissing": "false",
+    "foundMissing": "undefined",
+    "singleIsLeaf": "true",
+    "singleHasChildren": "false"
+  },
+  "deliberate_wrong_result_exit_code": 1,
+  "tools": {
+    "node": "v26.13.1",
+    "npm": "11.20.0",
+    "python": "3.14.7"
+  }
+}
