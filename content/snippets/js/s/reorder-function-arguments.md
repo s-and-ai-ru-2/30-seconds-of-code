@@ -22,11 +22,28 @@ You can easily achieve this by using a [**higher-order function**](/js/s/higher-
 const flip = fn => (first, ...rest) => fn(...rest, first);
 
 const parseInteger = flip(Number.parseInt);
-parseInteger(8, '10'); // 8 (10 in base 8)
+console.log(parseInteger(8, '10')); // 8 (10 in base 8)
 
 const parseIntegerBase16 = parseInteger.bind(null, 16);
-parseIntegerBase16('10'); // 16 (10 in base 16)
+console.log(parseIntegerBase16('10')); // 16 (10 in base 16)
+
+// Boundary: single argument call where rest is empty
+console.log(parseInteger('42')); // 42 (Number.parseInt('42'))
 ```
+
+Executing this produces:
+
+```text
+8
+16
+42
+```
+
+### Resource Behavior and Complexity
+
+- **Time Complexity**: $O(k)$ per invocation, where $k$ is the number of arguments passed. The runtime gathers the remaining arguments and spreads them into `fn`. For fixed 2-argument functions such as `Number.parseInt`, $k = 2$, making invocation time $O(1)$ constant overhead.
+- **Space and Memory**: The rest parameter `(...rest)` allocates a new Array instance for each invocation to hold references to the trailing arguments. References are forwarded shallowly without cloning objects.
+- **Boundary Behavior**: When called with a single argument ($k = 1$), `rest` is an empty array (`[]`), calling `fn(first)` directly with no trailing arguments.
 
 > [!NOTE]
 >

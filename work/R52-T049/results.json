@@ -1,0 +1,27 @@
+{
+  "task": "R52-T049",
+  "article": "content/snippets/js/s/reorder-function-arguments.md",
+  "tool_versions": {
+    "python": "3.9.6",
+    "node": "v24.19.0",
+    "npm": "11.17.0"
+  },
+  "expected_output": [
+    "8",
+    "16",
+    "42"
+  ],
+  "actual_output": [
+    "8",
+    "16",
+    "42"
+  ],
+  "resource_behavior": {
+    "time_complexity": "O(k) per call where k is arguments count; O(1) for fixed 2-argument calls",
+    "space_complexity": "O(k) heap allocation for rest parameter array per invocation",
+    "reference_semantics": "Shallow copy of argument references; objects are not cloned",
+    "boundary_behavior": "Single argument calls evaluate rest to empty array []"
+  },
+  "deliberate_wrong_result_rejected": true,
+  "status": "PASS"
+}
