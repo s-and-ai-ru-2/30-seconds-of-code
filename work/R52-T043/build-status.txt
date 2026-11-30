@@ -1,0 +1,19 @@
+R52-T043 verification record
+Date: 2026-11-30
+
+Focused checker:
+  Command: python3 work/R52-T043/check.py
+  Result: PASS. The checker ran the published JavaScript fence, matched its three output lines, passed six bounded variations, rejected the deliberate wrong-result probe, and rendered the Markdown with the installed remark/rehype packages.
+
+Requested site build:
+  Command: python3 work/R52-T043/check.py && npm run build
+  Result: Focused checker passed; npm run build could not start because npm is not installed in this environment (zsh: command not found: npm).
+
+Available direct build attempt:
+  Command: node bin/prepare full && ./node_modules/.bin/astro build
+  Result: Blocked during preparation because macOS rejected the installed sharp native module's code signature (Team IDs differ). Astro build did not start.
+
+Page rendering:
+  Result: PASS. The affected Markdown source rendered with the installed remark/rehype dependencies. Both JavaScript and text fences and all documented output lines are present in rendered.html.
+
+Tool versions and exact inputs/expected/actual results are recorded in results.json.

@@ -11,7 +11,9 @@ dateModified: 2021-06-12
 
 TypeScript's enums are a very convenient feature present in many other languages. JavaScript, however, does not have a similar concept at this time. But what JavaScript lacks in syntactic sugar it makes up for in terms of flexibility.
 
-The easiest way to define an enum would be to use `Object.freeze()` in combination with a plain object. This will ensure that the enum object cannot be mutated.
+The simplest method freezes a plain object. Its keys map to their numeric positions. The class method stores the same mapping and adds an iterator that yields the keys.
+
+Use the same seven-day fixture with both methods. The first output shows the frozen object's key-value pairs. The second shows the class's iterable string values. The final line is the boundary case: an enum with no keys iterates to an empty array.
 
 ```js
 const daysEnum = Object.freeze({
@@ -23,15 +25,7 @@ const daysEnum = Object.freeze({
   saturday: 5,
   sunday: 6
 });
-```
 
-Taking this one step further, one could extract the logic into a function with a variable number of arguments and producing a frozen object. There is very little benefit to this technique, so a better alternative would be to create a simple `class`. After all, enums are more common in object-oriented programming languages, so this sounds like a great fit.
-
-An `Enum` class would only require a `constructor` with a variable number of arguments. Its job is to add each key to the enum object and freeze the newly created instance. A potential enhancement would be to provide access to the enum values as strings. Obviously, this can be accomplished using `Object.keys()`, but a named method could result in a conflict with one of the enum's values, let alone the method polluting the result.
-
-Using an ES6 symbol is the obvious solution here, as it will not pollute the result of `Object.keys()` and it will never conflict with any values in the enum. Taking this one step further, `Symbol.iterator` would be a great choice as it would allow for the enum to be considered iterable and make it even more useful. Putting all of this together, here's my `Enum` class and how to use it:
-
-```js
 class Enum {
   constructor(...keys) {
     keys.forEach((key, i) => {
@@ -45,15 +39,18 @@ class Enum {
   }
 }
 
-const daysEnum = new Enum(
-  'monday',
-  'tuesday',
-  'wednesday',
-  'thursday',
-  'friday',
-  'saturday',
-  'sunday'
-);
+const daysClass = new Enum(...Object.keys(daysEnum));
+const emptyEnum = new Enum();
 
-const days = [...daysEnum]; // Array of the enum values as strings
+console.log(JSON.stringify(Object.entries(daysEnum)));
+console.log(JSON.stringify([...daysClass]));
+console.log(JSON.stringify([...emptyEnum]));
 ```
+
+```text
+[["monday",0],["tuesday",1],["wednesday",2],["thursday",3],["friday",4],["saturday",5],["sunday",6]]
+["monday","tuesday","wednesday","thursday","friday","saturday","sunday"]
+[]
+```
+
+For this fixture, both objects store seven enumerable key-value pairs, so `Object.keys()` and `Object.entries()` inspect the same seven keys and values. The class also defines an iterator on its prototype, so spreading it yields the key strings without adding an iterator name to the enum's own keys. The plain frozen object is shorter when numeric values are enough. The class is useful when iteration over the string keys is part of the interface.

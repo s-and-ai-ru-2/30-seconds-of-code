@@ -1,0 +1,326 @@
+{
+  "article": "content/snippets/js/s/enum.md",
+  "input": {
+    "days": [
+      "monday",
+      "tuesday",
+      "wednesday",
+      "thursday",
+      "friday",
+      "saturday",
+      "sunday"
+    ],
+    "boundary": []
+  },
+  "expected_output": [
+    "[[\"monday\",0],[\"tuesday\",1],[\"wednesday\",2],[\"thursday\",3],[\"friday\",4],[\"saturday\",5],[\"sunday\",6]]",
+    "[\"monday\",\"tuesday\",\"wednesday\",\"thursday\",\"friday\",\"saturday\",\"sunday\"]",
+    "[]"
+  ],
+  "actual_output": [
+    "[[\"monday\",0],[\"tuesday\",1],[\"wednesday\",2],[\"thursday\",3],[\"friday\",4],[\"saturday\",5],[\"sunday\",6]]",
+    "[\"monday\",\"tuesday\",\"wednesday\",\"thursday\",\"friday\",\"saturday\",\"sunday\"]",
+    "[]"
+  ],
+  "variations": [
+    {
+      "keys": [],
+      "objectEntries": [],
+      "classEntries": [],
+      "classValues": [],
+      "objectFrozen": true,
+      "classFrozen": true,
+      "equal": true
+    },
+    {
+      "keys": [
+        "only"
+      ],
+      "objectEntries": [
+        [
+          "only",
+          0
+        ]
+      ],
+      "classEntries": [
+        [
+          "only",
+          0
+        ]
+      ],
+      "classValues": [
+        "only"
+      ],
+      "objectFrozen": true,
+      "classFrozen": true,
+      "equal": true
+    },
+    {
+      "keys": [
+        "first",
+        "second"
+      ],
+      "objectEntries": [
+        [
+          "first",
+          0
+        ],
+        [
+          "second",
+          1
+        ]
+      ],
+      "classEntries": [
+        [
+          "first",
+          0
+        ],
+        [
+          "second",
+          1
+        ]
+      ],
+      "classValues": [
+        "first",
+        "second"
+      ],
+      "objectFrozen": true,
+      "classFrozen": true,
+      "equal": true
+    },
+    {
+      "keys": [
+        "north",
+        "east",
+        "south"
+      ],
+      "objectEntries": [
+        [
+          "north",
+          0
+        ],
+        [
+          "east",
+          1
+        ],
+        [
+          "south",
+          2
+        ]
+      ],
+      "classEntries": [
+        [
+          "north",
+          0
+        ],
+        [
+          "east",
+          1
+        ],
+        [
+          "south",
+          2
+        ]
+      ],
+      "classValues": [
+        "north",
+        "east",
+        "south"
+      ],
+      "objectFrozen": true,
+      "classFrozen": true,
+      "equal": true
+    },
+    {
+      "keys": [
+        "red",
+        "green",
+        "blue",
+        "amber",
+        "violet"
+      ],
+      "objectEntries": [
+        [
+          "red",
+          0
+        ],
+        [
+          "green",
+          1
+        ],
+        [
+          "blue",
+          2
+        ],
+        [
+          "amber",
+          3
+        ],
+        [
+          "violet",
+          4
+        ]
+      ],
+      "classEntries": [
+        [
+          "red",
+          0
+        ],
+        [
+          "green",
+          1
+        ],
+        [
+          "blue",
+          2
+        ],
+        [
+          "amber",
+          3
+        ],
+        [
+          "violet",
+          4
+        ]
+      ],
+      "classValues": [
+        "red",
+        "green",
+        "blue",
+        "amber",
+        "violet"
+      ],
+      "objectFrozen": true,
+      "classFrozen": true,
+      "equal": true
+    },
+    {
+      "keys": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j"
+      ],
+      "objectEntries": [
+        [
+          "a",
+          0
+        ],
+        [
+          "b",
+          1
+        ],
+        [
+          "c",
+          2
+        ],
+        [
+          "d",
+          3
+        ],
+        [
+          "e",
+          4
+        ],
+        [
+          "f",
+          5
+        ],
+        [
+          "g",
+          6
+        ],
+        [
+          "h",
+          7
+        ],
+        [
+          "i",
+          8
+        ],
+        [
+          "j",
+          9
+        ]
+      ],
+      "classEntries": [
+        [
+          "a",
+          0
+        ],
+        [
+          "b",
+          1
+        ],
+        [
+          "c",
+          2
+        ],
+        [
+          "d",
+          3
+        ],
+        [
+          "e",
+          4
+        ],
+        [
+          "f",
+          5
+        ],
+        [
+          "g",
+          6
+        ],
+        [
+          "h",
+          7
+        ],
+        [
+          "i",
+          8
+        ],
+        [
+          "j",
+          9
+        ]
+      ],
+      "classValues": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j"
+      ],
+      "objectFrozen": true,
+      "classFrozen": true,
+      "equal": true
+    }
+  ],
+  "deliberate_wrong_result_rejected": true,
+  "markdown_render": {
+    "status": "passed",
+    "checked_code_fences": [
+      "js",
+      "text"
+    ],
+    "expected_output_visible": true,
+    "artifact": "rendered.html"
+  },
+  "tool_versions": {
+    "python": "Python 3.14.7",
+    "node": "v24.22.3",
+    "npm": "unavailable: [Errno 2] No such file or directory: 'npm'"
+  }
+}
