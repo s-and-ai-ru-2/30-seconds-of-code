@@ -1,0 +1,24 @@
+{
+  "inputs": [
+    1,
+    2,
+    3
+  ],
+  "expected": [
+    3,
+    5,
+    7
+  ],
+  "actual": [
+    3,
+    5,
+    7
+  ],
+  "boundary": {
+    "input": [],
+    "expected": [],
+    "actual": []
+  },
+  "node": "v26.13.1",
+  "python": "3.9.6"
+}

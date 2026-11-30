@@ -17,10 +17,15 @@ A synchronous callback is a callback function that is executed immediately. The 
 
 ```js
 const nums = [1, 2, 3];
-const printDoublePlusOne = n => console.log(2 * n + 1);
+const doublePlusOne = n => 2 * n + 1;
 
-nums.map(printDoublePlusOne); // LOGS: 3, 5, 7
+const results = nums.map(doublePlusOne);
+results; // [3, 5, 7]
+
+[].map(doublePlusOne); // []
 ```
+
+`Array.prototype.map()` passes each value to the callback and stores its return value. For example, `2` becomes `5`. An empty array has no values to pass, so the result is also empty.
 
 ## Asynchronous callbacks
 
