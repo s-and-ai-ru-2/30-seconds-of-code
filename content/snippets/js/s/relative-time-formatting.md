@@ -54,7 +54,7 @@ As we've seen in a [previous article](/js/s/date-difference), a little bit of ma
 ```js
 const dateDifferenceInYears = (a, b) => dateDifferenceInMonths(a, b) / 12;
 const dateDifferenceInMonths = (a, b) =>
-  (b.getFullYear() - a.getFullYear()) * 12 + b.getMonth() - a.getMonth();
+  (b.getUTCFullYear() - a.getUTCFullYear()) * 12 + b.getUTCMonth() - a.getUTCMonth();
 
 const dateDifferenceInWeeks = (a, b) => (b - a) / 604_800_000;
 const dateDifferenceInDays = (a, b) => (b - a) / 86_400_000;
@@ -73,10 +73,7 @@ const formatDifference = (difference, unit) => {
   return formatter.format(Number.parseInt(difference, 10), unit);
 }
 
-const formatDateDifference = date => {
-  // Use the current date as the reference point for the diff.
-  const now = new Date();
-
+const formatDateDifference = (date, now = new Date()) => {
   // Calculate the difference in years, months, weeks and days
   const diffInYears = dateDifferenceInYears(now, date);
   const diffInMonths = dateDifferenceInMonths(now, date);
@@ -106,6 +103,9 @@ const formatDateDifference = date => {
   const diffInMinutes = dateDifferenceInMinutes(now, date);
   const diffInSeconds = dateDifferenceInSeconds(now, date);
 
+  // An exact match is the smallest boundary: report "now" instead of nothing.
+  if (diffInSeconds === 0) return formatDifference(0, 'second');
+
   const hours = Math.abs(diffInHours);
   const minutes = Math.abs(diffInMinutes);
 
@@ -124,18 +124,39 @@ const formatDateDifference = date => {
     return formatDifference(diffInSeconds, 'second');
 };
 
-// Assuming today's date is 2025-03-31 11:00:00
-formatDateDifference(new Date('2025-03-30'));           // 'yesterday'
-formatDateDifference(new Date('2025-04-01'));           // 'tomorrow'
-formatDateDifference(new Date('2025-04-02'));           // 'in 2 days'
-formatDateDifference(new Date('2025-04-15'));           // 'in 2 weeks'
-formatDateDifference(new Date('2025-05-15'));           // 'in 2 months'
-formatDateDifference(new Date('2026-03-31'));           // 'next year'
-formatDateDifference(new Date('2027-03-31'));           // 'in 2 years'
-formatDateDifference(new Date('2025-03-31 12:00:00'));  // 'in 1 hour'
-formatDateDifference(new Date('2025-03-31 10:00:00'));  // '1 hour ago'
-formatDateDifference(new Date('2025-03-31 10:59:00'));  // '1 minute ago'
-formatDateDifference(new Date('2025-03-31 10:59:59'));  // '1 second ago'
+const referenceDate = new Date('2025-03-31T11:00:00.000Z');
+const exampleDates = [
+  new Date('2025-03-30T11:00:00.000Z'),
+  new Date('2025-04-01T11:00:00.000Z'),
+  new Date('2025-04-02T11:00:00.000Z'),
+  new Date('2025-04-15T11:00:00.000Z'),
+  new Date('2025-05-15T11:00:00.000Z'),
+  new Date('2026-03-31T11:00:00.000Z'),
+  new Date('2027-03-31T11:00:00.000Z'),
+  new Date('2025-03-31T12:00:00.000Z'),
+  new Date('2025-03-31T10:00:00.000Z'),
+  new Date('2025-03-31T10:59:00.000Z'),
+  new Date('2025-03-31T10:59:59.000Z'),
+  referenceDate,
+];
+exampleDates.forEach(date => console.log(formatDateDifference(date, referenceDate)));
+```
+
+The fixture fixes the reference time to `2025-03-31T11:00:00.000Z`, uses ISO timestamps with a UTC marker, and constructs the formatter with the explicit `'en'` locale. The examples below follow the input order above. The last input equals the reference time; the boundary result is `now`.
+
+```text
+yesterday
+tomorrow
+in 2 days
+in 2 weeks
+in 2 months
+next year
+in 2 years
+in 1 hour
+1 hour ago
+1 minute ago
+1 second ago
+now
 ```
 
 This is quite long, isn't it? And for good reason, too! While it seems easy to intuitively calculate the difference between two timestamps, once you get into the weeds of it, the complexity is much higher than you would expect. This one took me quite a little bit to figure out and I'm pretty sure there are still a few edge cases I haven't covered. Still, it's probably a good enough starting point for you to build upon!

@@ -1,0 +1,1 @@
+R52-T045 evidence: run `python3 work/R52-T045/check.py` to execute the published relative-time example in three time zones and verify the rendered Markdown. The fixed timestamps, outputs, and build status are recorded in the accompanying files.

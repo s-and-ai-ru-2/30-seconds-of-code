@@ -1,0 +1,148 @@
+{
+  "article": "content/snippets/js/s/relative-time-formatting.md",
+  "input": {
+    "locale": "en",
+    "reference_date": "2025-03-31T11:00:00.000Z",
+    "dates": [
+      "2025-03-30T11:00:00.000Z",
+      "2025-04-01T11:00:00.000Z",
+      "2025-04-02T11:00:00.000Z",
+      "2025-04-15T11:00:00.000Z",
+      "2025-05-15T11:00:00.000Z",
+      "2026-03-31T11:00:00.000Z",
+      "2027-03-31T11:00:00.000Z",
+      "2025-03-31T12:00:00.000Z",
+      "2025-03-31T10:00:00.000Z",
+      "2025-03-31T10:59:00.000Z",
+      "2025-03-31T10:59:59.000Z",
+      "2025-03-31T11:00:00.000Z"
+    ]
+  },
+  "expected_output": [
+    "yesterday",
+    "tomorrow",
+    "in 2 days",
+    "in 2 weeks",
+    "in 2 months",
+    "next year",
+    "in 2 years",
+    "in 1 hour",
+    "1 hour ago",
+    "1 minute ago",
+    "1 second ago",
+    "now"
+  ],
+  "actual_output_by_timezone": [
+    {
+      "timezone": "UTC",
+      "expected": [
+        "yesterday",
+        "tomorrow",
+        "in 2 days",
+        "in 2 weeks",
+        "in 2 months",
+        "next year",
+        "in 2 years",
+        "in 1 hour",
+        "1 hour ago",
+        "1 minute ago",
+        "1 second ago",
+        "now"
+      ],
+      "actual": [
+        "yesterday",
+        "tomorrow",
+        "in 2 days",
+        "in 2 weeks",
+        "in 2 months",
+        "next year",
+        "in 2 years",
+        "in 1 hour",
+        "1 hour ago",
+        "1 minute ago",
+        "1 second ago",
+        "now"
+      ]
+    },
+    {
+      "timezone": "America/Los_Angeles",
+      "expected": [
+        "yesterday",
+        "tomorrow",
+        "in 2 days",
+        "in 2 weeks",
+        "in 2 months",
+        "next year",
+        "in 2 years",
+        "in 1 hour",
+        "1 hour ago",
+        "1 minute ago",
+        "1 second ago",
+        "now"
+      ],
+      "actual": [
+        "yesterday",
+        "tomorrow",
+        "in 2 days",
+        "in 2 weeks",
+        "in 2 months",
+        "next year",
+        "in 2 years",
+        "in 1 hour",
+        "1 hour ago",
+        "1 minute ago",
+        "1 second ago",
+        "now"
+      ]
+    },
+    {
+      "timezone": "Asia/Kolkata",
+      "expected": [
+        "yesterday",
+        "tomorrow",
+        "in 2 days",
+        "in 2 weeks",
+        "in 2 months",
+        "next year",
+        "in 2 years",
+        "in 1 hour",
+        "1 hour ago",
+        "1 minute ago",
+        "1 second ago",
+        "now"
+      ],
+      "actual": [
+        "yesterday",
+        "tomorrow",
+        "in 2 days",
+        "in 2 weeks",
+        "in 2 months",
+        "next year",
+        "in 2 years",
+        "in 1 hour",
+        "1 hour ago",
+        "1 minute ago",
+        "1 second ago",
+        "now"
+      ]
+    }
+  ],
+  "process_timezone_restored": true,
+  "deliberate_wrong_result_rejected": true,
+  "markdown_render": {
+    "status": "passed",
+    "artifact": "rendered.html",
+    "expected_output_visible": true
+  },
+  "full_build": {
+    "command": "python3 work/R52-T045/check.py && npm run build",
+    "status": "passed",
+    "astro_telemetry_disabled": true,
+    "pages_built": 909
+  },
+  "tool_versions": {
+    "python": "Python 3.14.7",
+    "node": "v26.13.1",
+    "npm": "11.20.0"
+  }
+}

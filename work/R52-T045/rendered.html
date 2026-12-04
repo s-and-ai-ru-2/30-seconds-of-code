@@ -1,0 +1,151 @@
+<p>I've recently stumbled upon the <code>Intl.RelativeTimeFormat</code> API, and was surprised how simple it makes solving an age-old problem: <strong>how to format relative time</strong>. This is a common task in web development, and while there are many libraries that do this, it's nice to see that JavaScript has a built-in way to do it. The browser support is great, too, and has been for a while now. So, let's take a look at how to use it!</p>
+<h2>Constructing a formatter</h2>
+<p>The first step in this process is to create a new <code>Intl.RelativeTimeFormat</code> object. This object takes two arguments: the <strong>locale</strong> and an <strong>options</strong> object.</p>
+<p>The locale is a string that specifies the locale (language &#x26; region or just language) to use for formatting. The options object accepts a <code>numeric</code> property, which can be either <code>always</code> or <code>auto</code> and a <code>style</code> property, which can be either <code>long</code>, <code>narrow</code>, or <code>short</code>.</p>
+<pre><code class="language-js">const formatter = new Intl.RelativeTimeFormat('en', {
+  numeric: 'auto',
+  style: 'long',
+});
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Options</th>
+<th>Sample output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{ numeric: 'always', style: 'long' }</code></td>
+<td>1 day ago</td>
+</tr>
+<tr>
+<td><code>{ numeric: 'auto', style: 'long' }</code></td>
+<td>yesterday</td>
+</tr>
+<tr>
+<td><code>{ numeric: 'always', style: 'narrow' }</code></td>
+<td>1d ago</td>
+</tr>
+<tr>
+<td><code>{ numeric: 'auto', style: 'narrow' }</code></td>
+<td>yesterday</td>
+</tr>
+</tbody>
+</table>
+<h2>Formatting relative time</h2>
+<p>Once we have a formatter, we can use it to <strong>format relative time</strong>. The formatter's <code>Intl.RelativeTimeFormat.prototype.format()</code> method takes two arguments: the <strong>value</strong> and the <strong>unit</strong>. The value is a <strong>number</strong> that represents the amount of time, and the unit is a <strong>string</strong> that specifies the time unit (<code>year</code>, <code>month</code>, <code>week</code>, <code>day</code>, <code>hour</code>, <code>minute</code>, or <code>second</code>, or their plural forms).</p>
+<pre><code class="language-js">// Assuming a formatter has been created
+formatter.format(-1, 'day');  // 'yesterday'
+formatter.format(0, 'year');  // 'this year'
+formatter.format(1, 'month'); // 'in 1 month'
+formatter.format(2, 'week');  // 'in 2 weeks'
+</code></pre>
+<h2>Formatting date differences</h2>
+<p>As we've seen in a <a href="/js/s/date-difference">previous article</a>, a little bit of math is all you need to find the <strong>difference between two dates</strong>. We can use this to calculate the difference between today and another date, pick the right unit and pass it to the formatter for display.</p>
+<pre><code class="language-js">const dateDifferenceInYears = (a, b) => dateDifferenceInMonths(a, b) / 12;
+const dateDifferenceInMonths = (a, b) =>
+  (b.getUTCFullYear() - a.getUTCFullYear()) * 12 + b.getUTCMonth() - a.getUTCMonth();
+
+const dateDifferenceInWeeks = (a, b) => (b - a) / 604_800_000;
+const dateDifferenceInDays = (a, b) => (b - a) / 86_400_000;
+
+const dateDifferenceInHours = (a, b) => (b - a) / 3_600_000;
+const dateDifferenceInMinutes = (a, b) => (b - a) / 60_000;
+const dateDifferenceInSeconds = (a, b) => (b - a) / 1_000;
+
+const formatDifference = (difference, unit) => {
+  const formatter = new Intl.RelativeTimeFormat('en', {
+    numeric: 'auto',
+    style: 'long',
+  });
+
+  // Strip the decimal part of the number
+  return formatter.format(Number.parseInt(difference, 10), unit);
+}
+
+const formatDateDifference = (date, now = new Date()) => {
+  // Calculate the difference in years, months, weeks and days
+  const diffInYears = dateDifferenceInYears(now, date);
+  const diffInMonths = dateDifferenceInMonths(now, date);
+  const diffInWeeks = dateDifferenceInWeeks(now, date);
+  const diffInDays = dateDifferenceInDays(now, date);
+
+  // Calculate absolute values of the differences
+  const days = Math.abs(diffInDays);
+  const years = Math.abs(diffInYears);
+
+  // &#x3C; 1 day: format as hours, minutes or seconds
+  // 1-14 days: format as days
+  // 2 weeks - 2 years: format as months, except if exactly 1 or 2 years
+  // 2+ years: format as years
+  if (days >= 1)
+    if (days &#x3C;= 14)
+      return formatDifference(Math.round(diffInDays), 'day');
+    else if (days &#x3C;= 30)
+      return formatDifference(diffInWeeks, 'week');
+    else if (years &#x3C;= 2 &#x26;&#x26; diffInMonths % 12 !== 0)
+      return formatDifference(diffInMonths, 'month');
+    else
+      return formatDifference(diffInYears, 'year');
+
+  // Calculate the difference in hours, minutes and seconds
+  const diffInHours = dateDifferenceInHours(now, date);
+  const diffInMinutes = dateDifferenceInMinutes(now, date);
+  const diffInSeconds = dateDifferenceInSeconds(now, date);
+
+  // An exact match is the smallest boundary: report "now" instead of nothing.
+  if (diffInSeconds === 0) return formatDifference(0, 'second');
+
+  const hours = Math.abs(diffInHours);
+  const minutes = Math.abs(diffInMinutes);
+
+  // 12+ hours: format as days
+  // 1-12 hours: format as hours
+  // &#x3C; 1 hour: format as minutes
+  // &#x3C; 1 minutes: format as seconds
+  if (Math.floor(hours) !== 0)
+    if (hours >= 12)
+      return formatDifference(Math.sign(diffInHours) * 1, 'day');
+    else
+      return formatDifference(diffInHours, 'hour');
+  else if (Math.floor(minutes) !== 0)
+    return formatDifference(diffInMinutes, 'minute');
+  else if (diffInSeconds % 60 !== 0)
+    return formatDifference(diffInSeconds, 'second');
+};
+
+const referenceDate = new Date('2025-03-31T11:00:00.000Z');
+const exampleDates = [
+  new Date('2025-03-30T11:00:00.000Z'),
+  new Date('2025-04-01T11:00:00.000Z'),
+  new Date('2025-04-02T11:00:00.000Z'),
+  new Date('2025-04-15T11:00:00.000Z'),
+  new Date('2025-05-15T11:00:00.000Z'),
+  new Date('2026-03-31T11:00:00.000Z'),
+  new Date('2027-03-31T11:00:00.000Z'),
+  new Date('2025-03-31T12:00:00.000Z'),
+  new Date('2025-03-31T10:00:00.000Z'),
+  new Date('2025-03-31T10:59:00.000Z'),
+  new Date('2025-03-31T10:59:59.000Z'),
+  referenceDate,
+];
+exampleDates.forEach(date => console.log(formatDateDifference(date, referenceDate)));
+</code></pre>
+<p>The fixture fixes the reference time to <code>2025-03-31T11:00:00.000Z</code>, uses ISO timestamps with a UTC marker, and constructs the formatter with the explicit <code>'en'</code> locale. The examples below follow the input order above. The last input equals the reference time; the boundary result is <code>now</code>.</p>
+<pre><code class="language-text">yesterday
+tomorrow
+in 2 days
+in 2 weeks
+in 2 months
+next year
+in 2 years
+in 1 hour
+1 hour ago
+1 minute ago
+1 second ago
+now
+</code></pre>
+<p>This is quite long, isn't it? And for good reason, too! While it seems easy to intuitively calculate the difference between two timestamps, once you get into the weeds of it, the complexity is much higher than you would expect. This one took me quite a little bit to figure out and I'm pretty sure there are still a few edge cases I haven't covered. Still, it's probably a good enough starting point for you to build upon!</p>
+<h2>Conclusion</h2>
+<p><code>Intl.RelativeTimeFormat</code> is a great addition to the JavaScript language. It makes formatting really easy, leaving you more space to focus on the hard parts: figuring out what unit to use and under which circumstances. Hopefully, you'll be able to take my code and tweak it to suit your needs. Cheers!</p>

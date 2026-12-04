@@ -1,0 +1,12 @@
+R52-T045 verification record
+Date: 2026-11-30
+
+Focused checker and required build command:
+Command: python3 work/R52-T045/check.py && npm run build
+Environment: Node v26.13.1, npm 11.20.0, ASTRO_TELEMETRY_DISABLED=1
+Result: Passed. The checker passed in UTC, America/Los_Angeles, and Asia/Kolkata. Astro built all 909 pages successfully.
+
+Markdown rendering:
+Result: Passed in work/R52-T045/check.py. The article rendered with JavaScript and text fences, and all twelve expected output lines appeared in rendered.html.
+
+The fixed locale, reference timestamp, target timestamps, outputs in all three time zones, build result, and Python/Node/npm versions are recorded in results.json.
