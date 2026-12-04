@@ -1,0 +1,14 @@
+{
+  "python": "3.14.7",
+  "node": "v24.22.3",
+  "invariant": "Both versions leave the selected existing element with my-class, textContent hello, and hidden=false. The slow version makes three querySelector calls; the cached version makes one.",
+  "runs": [
+    {"input":{"classes":[],"textContent":"","hidden":true},"expected":"my-class|hello|false","actual":"my-class|hello|false","selector_calls":4},
+    {"input":{"classes":["existing"],"textContent":"old","hidden":true},"expected":"existing my-class|hello|false","actual":"existing my-class|hello|false","selector_calls":4},
+    {"input":{"classes":["my-class"],"textContent":"hello","hidden":false},"expected":"my-class|hello|false","actual":"my-class|hello|false","selector_calls":4},
+    {"input":{"classes":["my-class","existing"],"textContent":"hello","hidden":false},"expected":"my-class existing|hello|false","actual":"my-class existing|hello|false","selector_calls":4},
+    {"input":{"classes":["existing","compact"],"textContent":"","hidden":false},"expected":"existing compact my-class|hello|false","actual":"existing compact my-class|hello|false","selector_calls":4},
+    {"input":{"classes":[],"textContent":"already here","hidden":true},"expected":"my-class|hello|false","actual":"my-class|hello|false","selector_calls":4}
+  ],
+  "deliberate_wrong_result_rejected": true
+}

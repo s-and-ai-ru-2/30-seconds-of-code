@@ -1,0 +1,16 @@
+R52-T041 verification record
+Date: 2026-11-30
+
+Required command: python3 work/R52-T041/check.py && npm run build
+
+Focused checker: PASS
+  Python: 3.14.7
+  Node: v26.13.1
+  Result: The published JavaScript fence ran against six inputs; all assertions passed, and the deliberate wrong-result probe was rejected.
+
+Site build: PASS
+  npm: 11.20.0
+  Astro built all 909 pages.
+  ASTRO_TELEMETRY_DISABLED=1 was set so Astro would not write telemetry preferences outside the workspace.
+
+The example input, expected and actual outputs, six bounded variations, and tool versions are recorded in results.json. The rendered Markdown is in rendered.html.
