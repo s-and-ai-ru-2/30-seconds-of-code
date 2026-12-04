@@ -1,0 +1,35 @@
+{
+  "inputs": {
+    "packageVersions": {
+      "eslint": "9.24.0",
+      "prettier": "3.5.3"
+    },
+    "parserOptions": {
+      "ecmaVersion": 2025,
+      "sourceType": "module"
+    }
+  },
+  "expected": {
+    "packageVersions": {
+      "eslint": "9.24.0",
+      "prettier": "3.5.3"
+    },
+    "parserOptions": {
+      "ecmaVersion": 2025,
+      "sourceType": "module"
+    }
+  },
+  "actual": {
+    "packageVersions": {
+      "eslint": "9.24.0",
+      "prettier": "3.5.3"
+    },
+    "parserOptions": {
+      "ecmaVersion": 2025,
+      "sourceType": "module"
+    }
+  },
+  "precondition": "The listed package versions reproduce the tested setup; parser options must match the syntax and module format in the files being linted.",
+  "node": "v26.13.1",
+  "python": "3.9.6"
+}
